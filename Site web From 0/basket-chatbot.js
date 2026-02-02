@@ -4,7 +4,7 @@
 
 console.log('🚀 Script basket-chatbot.js chargé');
 
-const HUGGINGFACE_API_KEY = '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'; // ⚠️ À REMPLACER
+const HUGGINGFACE_API_KEY = '[API_KEY]'; // ⚠️ À REMPLACER
 const HUGGINGFACE_API_URL = 'https://api-inference.huggingface.co/models/meta-llama/Llama-3.2-3B-Instruct';
 
 console.log('✅ Variables initialisées');
