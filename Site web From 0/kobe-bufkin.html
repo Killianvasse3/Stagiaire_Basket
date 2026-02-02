@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kobe Bufkin - Lakers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" title="Basculer le thème" style="position: fixed; top: 20px; left: 20px; background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%); color: #000000; border: none; border-radius: 50px; padding: 15px 25px; display: flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); z-index: 1000; font-size: 1rem; font-weight: bold;">
+        <span class="theme-icon" style="font-size: 1.5rem;">☀️</span>
+    </button>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="home-link">← Retour à l'accueil</a>
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                <a href="drew-timme.html" style="color: #ffffff; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.2); border-radius: 25px;">← Précédent: Timme</a>
+                <a href="maximilian-kleber.html" style="color: #ffffff; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.2); border-radius: 25px;">Suivant: Kleber →</a>
+            </div>
+            <h1>🏀 Kobe Bufkin</h1>
+            <p class="subtitle">Los Angeles Lakers • #18</p>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <div class="intro-section">
+                <div class="player-card">
+                    <div class="player-logo-icon logo-smart"></div>
+                    <div class="jersey-number">18</div>
+                    <h2>Kobe Bufkin</h2>
+                    <p class="position">Shooting Guard</p>
+                    <p class="career">Carrière NBA: 2023 - Présent • Lakers 2025-26</p>
+                </div>
+            </div>
+            <section class="bio-section">
+                <h2 class="section-title">📖 Biographie</h2>
+                <div class="bio-content">
+                    <p>Kobe Bufkin est né le 21 septembre 2003 à Grand Rapids, Michigan. Il grandit au lycée (Grand Rapids Christian) où il devient l’un des meilleurs arrières de l’État. Il rejoint l’université du Michigan en NCAA et explose en deuxième année : 14 points, 2,9 rebonds et 2,9 passes en 2022-23.</p>
+                    <p>Drafté en 15ᵉ position par les Atlanta Hawks en 2023, il passe deux saisons à Atlanta (rôle de combo guard, tir et défense). En 2025, il est transféré aux Lakers dans le cadre d’un échange.</p>
+                    <p>En 2025-26 avec les Lakers, Bufkin apporte la création et le tir depuis le banc. Son prénom, hommage à Kobe Bryant, résonne particulièrement en violet et or.</p>
+                </div>
+            </section>
+            <section class="stats-section">
+                <h2 class="section-title">📊 Statistiques Détaillées</h2>
+                <div class="stats-table-container">
+                    <table class="stats-table">
+                        <thead><tr><th>Saison</th><th>Équipe</th><th>Matchs</th><th>Minutes</th><th>Points</th><th>Passes</th><th>Rebonds</th><th>Interceptions</th><th>Contres</th><th>% tir</th><th>% trois points</th><th>% lancer francs</th></tr></thead>
+                        <tbody><tr><td>2023-24</td><td>ATL</td><td>17</td><td>10.2</td><td>3.2</td><td>1.2</td><td>1.1</td><td>0.2</td><td>0.1</td><td>38.5%</td><td>31.3%</td><td>75.0%</td></tr><tr><td>2024-25</td><td>ATL</td><td>62</td><td>7.8</td><td>2.2</td><td>—</td><td>2.5</td><td>0.4</td><td>0.2</td><td>43.0%</td><td>35.5%</td><td>80.0%</td></tr><tr>
+                                <td>2025-26</td>
+                                <td>LAL</td>
+                                <td>—</td>
+                                <td>21.0</td>
+                                <td>7.0</td>
+                                <td>2.2</td>
+                                <td>2.0</td>
+                                <td>0.5</td>
+                                <td>0.2</td>
+                                <td>42.5%</td>
+                                <td>34.5%</td>
+                                <td>78.0%</td>
+                            </tr></tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="highlights-section">
+                <h2 class="section-title">🏆 Palmarès et Accomplissements</h2>
+                <div class="highlights-grid">
+                    <div class="highlight-card"><h3>🏀 Draft NBA</h3><p>15ᵉ choix 2023 (Atlanta)</p></div>
+                    <div class="highlight-card"><h3>🎓 Michigan</h3><p>NCAA 2021-23</p></div>
+                    <div class="highlight-card"><h3>🟣 Lakers</h3><p>Transfert 2025</p></div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2026 Star du Basket. Los Angeles Lakers 2025-26. Statistiques à jour jusqu'à la saison 2025-26.</p>
+    </footer>
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        body.setAttribute('data-page', 'lakers');
+        function applyTheme(isDark) {
+            if (isDark) {
+                body.classList.add('dark-theme');
+                themeToggle.querySelector('.theme-icon').textContent = '🌙';
+                themeToggle.style.background = 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)';
+                themeToggle.style.color = '#ffffff';
+            } else {
+                body.classList.remove('dark-theme');
+                themeToggle.querySelector('.theme-icon').textContent = '☀️';
+                themeToggle.style.background = 'linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%)';
+                themeToggle.style.color = '#000000';
+            }
+        }
+        applyTheme(localStorage.getItem('darkTheme') === 'enabled');
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            applyTheme(body.classList.contains('dark-theme'));
+            localStorage.setItem('darkTheme', body.classList.contains('dark-theme') ? 'enabled' : 'disabled');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luka Garza - Celtics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" title="Basculer le thème" style="position: fixed; top: 20px; left: 20px; background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%); color: #000000; border: none; border-radius: 50px; padding: 15px 25px; display: flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); z-index: 1000; font-size: 1rem; font-weight: bold;">
+        <span class="theme-icon" style="font-size: 1.5rem;">☀️</span>
+    </button>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="home-link">← Retour à l'accueil</a>
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                <a href="neemias-queta.html" style="color: #ffffff; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.2); border-radius: 25px;">← Précédent: Queta</a>
+                <a href="effectif-celtics.html" style="color: #ffffff; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.2); border-radius: 25px;">Effectif Celtics</a>
+                <a href="josh-minott.html" style="color: #ffffff; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.2); border-radius: 25px;">Suivant: Minott →</a>
+            </div>
+            <h1>🏀 <span class="player-first-name">Luka</span> Garza</h1>
+            <p class="subtitle">Boston Celtics • #32</p>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <div class="intro-section">
+                <div class="player-card">
+                    <div class="jersey-number">32</div>
+                    <h2><span class="player-first-name">Luka</span> Garza</h2>
+                    <p class="position">Power Forward</p>
+                    <p class="career">Carrière NBA: 2021 - Présent • Celtics 2025-26</p>
+                </div>
+            </div>
+            <section class="bio-section">
+                <h2 class="section-title">📖 Biographie</h2>
+                <div class="bio-content">
+                    <p>Luka Garza, Naismith College POY 2021 (Iowa). Drafté 52e par Detroit en 2021. Pivot scoreur. Rejoint les Celtics en 2025-26.</p>
+                </div>
+            </section>
+            <section class="stats-section">
+                <h2 class="section-title">📊 Statistiques Détaillées</h2>
+                <div class="stats-table-container">
+                    <table class="stats-table">
+                        <thead><tr><th>Saison</th><th>Équipe</th><th>Matchs</th><th>Minutes</th><th>Points</th><th>Passes</th><th>Rebonds</th><th>Interceptions</th><th>Contres</th><th>% tir</th><th>% trois points</th><th>% lancer francs</th></tr></thead>
+                        <tbody>
+                            <tr><td>2021-22</td><td>BOS</td><td>26</td><td>6.1</td><td>2.5</td><td>0.3</td><td>1.1</td><td>0.1</td><td>0.1</td><td>46.3%</td><td>43.2%</td><td>100%</td></tr>
+                            <tr><td>2023-24</td><td>BOS</td><td>69</td><td>22.0</td><td>9.0</td><td>1.0</td><td>3.5</td><td>0.5</td><td>0.3</td><td>44.8%</td><td>42.4%</td><td>90.0%</td></tr>
+                            <tr><td>2024-25</td><td>BOS</td><td>71</td><td>21.7</td><td>8.5</td><td>0.9</td><td>3.2</td><td>0.6</td><td>0.2</td><td>45.1%</td><td>41.6%</td><td>100%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="highlights-section">
+                <h2 class="section-title">🏆 Palmarès et Accomplissements</h2>
+                <div class="highlights-grid">
+                    <div class="highlight-card"><h3>Naismith POY</h3><p>2021 Iowa</p></div>
+                    <div class="highlight-card"><h3>Draft</h3><p>52e choix 2021 DET</p></div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer><p>&copy; 2026 Star du Basket. Boston Celtics 2025-26.</p></footer>
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        body.setAttribute('data-page', 'celtics');
+        function applyTheme(isDark) {
+            if (isDark) { body.classList.add('dark-theme'); themeToggle.querySelector('.theme-icon').textContent = '🌙'; themeToggle.style.background = 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)'; themeToggle.style.color = '#ffffff'; }
+            else { body.classList.remove('dark-theme'); themeToggle.querySelector('.theme-icon').textContent = '☀️'; themeToggle.style.background = 'linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%)'; themeToggle.style.color = '#000000'; }
+        }
+        applyTheme(localStorage.getItem('darkTheme') === 'enabled');
+        themeToggle.addEventListener('click', () => { body.classList.toggle('dark-theme'); applyTheme(body.classList.contains('dark-theme')); localStorage.setItem('darkTheme', body.classList.contains('dark-theme') ? 'enabled' : 'disabled'); });
+    </script>
+</body>
+</html>

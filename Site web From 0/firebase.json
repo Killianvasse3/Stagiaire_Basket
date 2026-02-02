@@ -1,0 +1,23 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "server.py",
+      "demarrer.bat",
+      "CONFIGURATION_API.md",
+      "FIREBASE_GUIDE.md",
+      "HEBERGEMENT_FIREBASE.md",
+      "DEPLOIEMENT_FUNCTIONS.md",
+      "**/*.py",
+      "**/*.bat",
+      "**/*.exe",
+      "**/*.sh"
+    ]
+  },
+  "functions": {
+    "source": "functions"
+  }
+}

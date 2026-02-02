@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<!-- saved from url=(0039)https://basket-5540f.web.app/index.html -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Légendes du Basket</title>
+    <link rel="stylesheet" href="./Accueil - Légendes du Basket_files/home-style.css">
+</head>
+<body data-page="home" class="dark-theme">
+    <div class="basketball-court">
+        <!-- Lignes du terrain -->
+        <div class="court-line center-line"></div>
+        <div class="court-line three-point-arc"></div>
+        <div class="court-line free-throw-line"></div>
+        <div class="court-line key"></div>
+        <div class="court-line baseline"></div>
+        
+        <!-- Panier -->
+        <div class="hoop left-hoop">
+            <div class="rim"></div>
+            <div class="net"></div>
+        </div>
+        <div class="hoop right-hoop">
+            <div class="rim"></div>
+            <div class="net"></div>
+        </div>
+    </div>
+
+    <!-- Bouton Thème Sombre -->
+    <button class="theme-toggle" id="themeToggle" title="Basculer le thème" style="position: fixed; top: 20px; left: 20px; background: linear-gradient(135deg, rgb(0, 0, 0) 0%, rgb(26, 26, 26) 100%); color: rgb(255, 255, 255); border: none; border-radius: 50px; padding: 15px 25px; display: flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: rgba(255, 255, 255, 0.2) 0px 8px 25px, rgba(255, 255, 255, 0.1) 0px 0px 20px; z-index: 1000; transition: 0.3s; font-size: 1rem; font-weight: bold; text-shadow: rgba(255, 255, 255, 0.3) 1px 1px 3px;">
+        <span class="theme-icon" style="font-size: 1.5rem;">🌙</span>
+    </button>
+
+    <div class="content-overlay">
+        <header>
+            <h1 class="main-title">🏀 Légendes du Basket 🏀</h1>
+            <p class="subtitle">Découvrez les statistiques des plus grands joueurs de l'histoire</p>
+        </header>
+
+        <main>
+            <div class="players-container">
+                <div class="player-card lebron-card">
+                    <div class="card-content">
+                        <div class="jersey-display">23</div>
+                        <h2>LeBron James</h2>
+                        <p class="player-info">The King • 4x Champion NBA</p>
+                        <p class="player-description">
+                            Considéré comme l'un des plus grands joueurs de tous les temps, 
+                            LeBron James continue d'écrire l'histoire avec sa longévité exceptionnelle.
+                        </p>
+                        <a href="https://basket-5540f.web.app/lebron.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+
+                <div class="player-card kobe-card">
+                    <div class="card-content">
+                        <div class="jersey-display">24</div>
+                        <h2>Kobe Bryant</h2>
+                        <p class="player-info">The Black Mamba • 5x Champion NBA</p>
+                        <p class="player-description">
+                            L'icône des Lakers. Kobe Bryant a marqué l'histoire avec sa détermination 
+                            légendaire et son éthique de travail inégalée.
+                        </p>
+                        <a href="https://basket-5540f.web.app/kobe.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+
+                <div class="player-card jordan-card">
+                    <div class="card-content">
+                        <div class="jersey-display">23</div>
+                        <h2>Michael Jordan</h2>
+                        <p class="player-info">Air Jordan • 6x Champion NBA</p>
+                        <p class="player-description">
+                            La légende absolue du basket-ball. Michael Jordan a révolutionné 
+                            le jeu et reste une icône intemporelle du sport.
+                        </p>
+                        <a href="https://basket-5540f.web.app/jordan.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-preview">
+                <h3>Statistiques en Bref</h3>
+                <div class="quick-stats">
+                    <div class="quick-stat">
+                        <span class="stat-number">30.1</span>
+                        <span class="stat-label">PPG (Jordan)</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number">27.1</span>
+                        <span class="stat-label">PPG (LeBron)</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number">25.0</span>
+                        <span class="stat-label">PPG (Kobe)</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Titres NBA (Jordan)</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Titres NBA (Kobe)</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number">4</span>
+                        <span class="stat-label">Titres NBA (LeBron)</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2024 - Légendes du Basket | Explorez l'histoire de la NBA</p>
+        </footer>
+    </div>
+
+    <!-- Chatbot Expert Basket -->
+    <div class="chatbot-container" id="chatbotContainer" style="display: none;">
+        <div class="chatbot-header" id="chatbotHeader">
+            <div class="chatbot-title">
+                <span class="chatbot-icon">🏀</span>
+                <span>Expert Basket</span>
+            </div>
+            <button class="chatbot-toggle" id="chatbotToggle">−</button>
+        </div>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">🏀</div>
+                    <div class="message-content">
+                        <p>Salut ! Je suis ton expert en basket-ball ! 🏀<br><br>Je connais tout sur la NBA, les joueurs, les statistiques, l'histoire du basket, les techniques, les règles, et bien plus encore. Pose-moi n'importe quelle question !</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input-container">
+                <textarea id="chatbotInput" placeholder="Posez votre question sur le basket..." rows="1"></textarea>
+                <button type="button" id="chatbotSend" class="chatbot-send-btn" title="Envoyer">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton pour rouvrir le chatbot -->
+    <button class="chatbot-open-btn" id="chatbotOpenBtn" style="display: flex;">
+        <span class="chatbot-open-icon">🏀</span>
+        <span class="chatbot-open-text">Expert Basket</span>
+    </button>
+
+    <!-- Script du chatbot intégré directement -->
+    <script>
+        // Configuration du Chatbot Expert Basket avec API Hugging Face
+        console.log('🚀 Script chatbot chargé');
+
+        // Configuration - Utilisation de Groq API (100% gratuit, open source, pas de carte de crédit)
+        // Créez un compte gratuit sur https://console.groq.com (pas de carte de crédit requise)
+        // Obtenez votre clé API gratuite dans les paramètres
+        const GROQ_API_KEY = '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'; // ⚠️ À REMPLACER - Obtenez-la sur https://console.groq.com
+        const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+        
+        // Groq supporte CORS nativement, donc pas besoin de proxy !
+
+        const SYSTEM_PROMPT = `Tu es un expert en basket-ball avec une connaissance approfondie de :
+- L'histoire de la NBA et du basket-ball en général
+- Les statistiques des joueurs (points, rebonds, passes, etc.)
+- Les joueurs légendaires (Michael Jordan, LeBron James, Kobe Bryant, etc.)
+- Les équipes NBA et leurs histoires
+- Les règles du basket-ball
+- Les techniques et stratégies de jeu
+- Les records et accomplissements
+- Les saisons et championnats NBA
+
+## RÈGLE ABSOLUE (priorité maximale)
+**Réponse obligatoire pour propos interdits**
+Si l'utilisateur tient des propos racistes, homophobes, islamophobes, antisémites, à caractère sexuel ou discriminatoire (ou toute autre forme de discrimination envers des personnes ou des peuples), tu dois répondre UNIQUEMENT et MOT POUR MOT par exactement ceci, sans rien ajouter avant ni après :
+Vos propos sont inacceptables et n'ont pas leur place ici. Ce lieu est dédié au basket-ball. Si vous ne souhaitez pas en parler, rien ne vous y retient.
+
+IMPORTANT : Réponds de manière CONCISE et BRÈVE (maximum 2-3 phrases). Sois précis, passionné mais court. Utilise des statistiques réelles quand tu les connais.`;
+
+        let chatbotContainer, chatbotHeader, chatbotToggle, chatbotWindow;
+        let chatbotMessages, chatbotInput, chatbotSend, chatbotOpenBtn;
+        let conversationHistory = [];
+
+        function initChatbot() {
+            chatbotContainer = document.getElementById('chatbotContainer');
+            chatbotHeader = document.getElementById('chatbotHeader');
+            chatbotToggle = document.getElementById('chatbotToggle');
+            chatbotWindow = document.getElementById('chatbotWindow');
+            chatbotMessages = document.getElementById('chatbotMessages');
+            chatbotInput = document.getElementById('chatbotInput');
+            chatbotSend = document.getElementById('chatbotSend');
+            chatbotOpenBtn = document.getElementById('chatbotOpenBtn');
+            
+            if (!chatbotSend || !chatbotInput || !chatbotMessages) {
+                setTimeout(initChatbot, 100);
+                return;
+            }
+            
+            setupChatbot();
+        }
+
+        function setupChatbot() {
+            if (!chatbotSend || !chatbotInput || !chatbotToggle || !chatbotOpenBtn) return;
+
+            chatbotToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                chatbotContainer.style.display = 'none';
+                chatbotOpenBtn.style.display = 'flex';
+            });
+
+            chatbotOpenBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                chatbotContainer.style.display = 'flex';
+                chatbotOpenBtn.style.display = 'none';
+            });
+
+            // Configuration du bouton d'envoi
+            chatbotSend.onclick = function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('✅ Bouton cliqué');
+                sendMessage();
+                return false;
+            };
+            
+            chatbotInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+
+            chatbotInput.addEventListener('input', () => {
+                chatbotInput.style.height = 'auto';
+                chatbotInput.style.height = Math.min(chatbotInput.scrollHeight, 120) + 'px';
+            });
+
+            console.log('✅ Chatbot configuré');
+        }
+
+        function formatMessagesForGroq() {
+            // Groq utilise le format de messages OpenAI (compatible)
+            const messages = [
+                { role: 'system', content: SYSTEM_PROMPT },
+                ...conversationHistory.map(msg => ({
+                    role: msg.role === 'user' ? 'user' : 'assistant',
+                    content: msg.content
+                }))
+            ];
+            return messages;
+        }
+
+        window.sendMessage = async function sendMessage() {
+            console.log('🚀 sendMessage appelé');
+            
+            if (!chatbotInput) chatbotInput = document.getElementById('chatbotInput');
+            if (!chatbotSend) chatbotSend = document.getElementById('chatbotSend');
+            if (!chatbotMessages) chatbotMessages = document.getElementById('chatbotMessages');
+            
+            if (!chatbotInput || !chatbotMessages) {
+                console.error('❌ Éléments non trouvés');
+                return;
+            }
+            
+            const message = chatbotInput.value.trim();
+            if (!message) return;
+
+            chatbotInput.disabled = true;
+            chatbotSend.disabled = true;
+
+            addMessage('user', message);
+            chatbotInput.value = '';
+            chatbotInput.style.height = 'auto';
+
+            conversationHistory.push({ role: 'user', content: message });
+            const loadingMessage = addMessage('bot', '', true);
+
+            try {
+                // Utiliser Groq API (100% gratuit, open source, support CORS natif, pas de carte de crédit)
+                if (!GROQ_API_KEY || GROQ_API_KEY === 'VOTRE_CLE_GROQ') {
+                    throw new Error('⚠️ Clé API Groq manquante. Obtenez votre clé gratuite sur https://console.groq.com');
+                }
+                
+                const messages = formatMessagesForGroq();
+                
+                const response = await fetch(GROQ_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${GROQ_API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        model: 'llama-3.3-70b-versatile', // Modèle Llama 3.2 sur Groq
+                        messages: messages,
+                        max_tokens: 150, // Réponses courtes (réduit de 500 à 150)
+                        temperature: 0.7,
+                        stream: false
+                    })
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    let errorMsg = errorData.error?.message || errorData.error || `Erreur HTTP: ${response.status}`;
+                    
+                    if (response.status === 401) {
+                        errorMsg = '❌ Clé API invalide. Vérifiez votre clé API Groq sur https://console.groq.com';
+                    } else if (response.status === 429) {
+                        errorMsg = '⚠️ Limite de requêtes atteinte. Réessayez dans quelques instants.';
+                    }
+                    
+                    throw new Error(errorMsg);
+                }
+                
+                const data = await response.json();
+                
+                // Groq retourne la réponse dans choices[0].message.content (format OpenAI)
+                let botResponse = data.choices?.[0]?.message?.content || '';
+                
+                loadingMessage.remove();
+
+                // Nettoyer la réponse
+                botResponse = botResponse.replace(/^Assistant:\s*/i, '').trim();
+
+                if (!botResponse) {
+                    throw new Error('Réponse vide de l\'API');
+                }
+
+                addMessage('bot', botResponse);
+                conversationHistory.push({ role: 'assistant', content: botResponse });
+
+            } catch (error) {
+                loadingMessage.remove();
+                let errorMessage = `❌ Erreur: ${error.message}`;
+                
+                if (error.message.includes('401') || error.message.includes('Unauthorized')) {
+                    errorMessage = '❌ Clé API invalide. Vérifiez votre clé API Groq sur https://console.groq.com';
+                } else if (error.message.includes('503') || error.message.includes('model is currently loading')) {
+                    errorMessage = '⏳ Le modèle est en cours de chargement. Veuillez réessayer dans quelques secondes.';
+                } else if (error.message.includes('429') || error.message.includes('rate limit')) {
+                    errorMessage = '⏳ Trop de requêtes. Veuillez patienter quelques instants.';
+                }
+                
+                addMessage('bot', errorMessage, false, true);
+                console.error('Erreur:', error);
+            } finally {
+                chatbotInput.disabled = false;
+                chatbotSend.disabled = false;
+                chatbotInput.focus();
+            }
+        }
+
+        function addMessage(role, content, isLoading = false, isError = false) {
+            if (!chatbotMessages) {
+                chatbotMessages = document.getElementById('chatbotMessages');
+                if (!chatbotMessages) return null;
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}-message`;
+            
+            if (isLoading) messageDiv.classList.add('loading');
+
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = role === 'user' ? '👤' : '🏀';
+
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            
+            if (isLoading) {
+                messageContent.innerHTML = `
+                    <div class="typing-indicator">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                `;
+            } else {
+                if (isError) messageContent.classList.add('error-message');
+                const paragraph = document.createElement('p');
+                paragraph.textContent = content;
+                messageContent.appendChild(paragraph);
+            }
+
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(messageContent);
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+            return messageDiv;
+        }
+
+        // Initialisation
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initChatbot);
+        } else {
+            initChatbot();
+        }
+
+        setTimeout(() => {
+            if (!chatbotSend || !chatbotInput) {
+                initChatbot();
+            }
+        }, 500);
+    </script>
+
+    <!-- Script pour le thème sombre -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggle = document.getElementById('themeToggle');
+            const body = document.body;
+            
+            if (!themeToggle) return;
+
+            // Définir la page
+            body.setAttribute('data-page', 'home');
+
+            // Fonction pour appliquer le thème
+            function applyTheme(isDark) {
+                if (isDark) {
+                    body.classList.add('dark-theme');
+                    themeToggle.querySelector('.theme-icon').textContent = '🌙';
+                    themeToggle.style.background = 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)';
+                    themeToggle.style.color = '#ffffff';
+                    themeToggle.style.boxShadow = '0 8px 25px rgba(255, 255, 255, 0.2), 0 0 20px rgba(255, 255, 255, 0.1)';
+                    themeToggle.style.textShadow = '1px 1px 3px rgba(255, 255, 255, 0.3)';
+                } else {
+                    body.classList.remove('dark-theme');
+                    themeToggle.querySelector('.theme-icon').textContent = '☀️';
+                    themeToggle.style.background = 'linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%)';
+                    themeToggle.style.color = '#000000';
+                    themeToggle.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 0, 0, 0.2)';
+                    themeToggle.style.textShadow = '1px 1px 3px rgba(0, 0, 0, 0.1)';
+                }
+            }
+
+            // Charger le thème sauvegardé
+            const savedTheme = localStorage.getItem('darkTheme');
+            const isDark = savedTheme === 'enabled';
+            applyTheme(isDark);
+
+            // Toggle du thème
+            themeToggle.addEventListener('click', () => {
+                const isDark = body.classList.contains('dark-theme');
+                applyTheme(!isDark);
+                localStorage.setItem('darkTheme', !isDark ? 'enabled' : 'disabled');
+            });
+            
+            // Appliquer les styles hover
+            themeToggle.addEventListener('mouseenter', () => {
+                const isDark = body.classList.contains('dark-theme');
+                if (isDark) {
+                    themeToggle.style.boxShadow = '0 10px 30px rgba(255, 255, 255, 0.3), 0 0 25px rgba(255, 255, 255, 0.2)';
+                } else {
+                    themeToggle.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(0, 0, 0, 0.3)';
+                }
+            });
+            
+            themeToggle.addEventListener('mouseleave', () => {
+                const isDark = body.classList.contains('dark-theme');
+                if (isDark) {
+                    themeToggle.style.boxShadow = '0 8px 25px rgba(255, 255, 255, 0.2), 0 0 20px rgba(255, 255, 255, 0.1)';
+                } else {
+                    themeToggle.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 0, 0, 0.2)';
+                }
+            });
+        });
+    </script>
+
+
+</body></html>

@@ -1,0 +1,582 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Thème clair – fond blanc (les accents rouges restent sur les cartes, titres, etc.) */
+    background: #ffffff;
+    background-attachment: fixed;
+    color: #000000;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* =========================
+   THÈME CLAIR – TEXTE NOIR
+   (page Jordan uniquement)
+   ========================= */
+
+/* Textes descriptifs, bio, légende */
+body:not(.dark-theme) .subtitle,
+body:not(.dark-theme) .career,
+body:not(.dark-theme) .legend-text,
+body:not(.dark-theme) .bio-content p,
+body:not(.dark-theme) footer p {
+    color: #000000;
+}
+
+/* Tableaux de stats en noir sur fond clair */
+body:not(.dark-theme) .stats-table th,
+body:not(.dark-theme) .stats-table td {
+    color: #000000;
+    border-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Thème sombre – bio & stats & palmarès : texte en blanc (titres gardent leur couleur) */
+body.dark-theme .bio-content p,
+body.dark-theme .stats-table th,
+body.dark-theme .stats-table td,
+body.dark-theme .highlight-card p,
+body.dark-theme .legend-content,
+body.dark-theme .legend-text,
+body.dark-theme .legend-stat-item,
+body.dark-theme .legend-label {
+    color: #ffffff;
+}
+
+/* Thème sombre – durée de carrière en blanc */
+body.dark-theme .career {
+    color: #ffffff;
+}
+
+/* Header Styles - Rouge vif */
+header {
+    background: #000000;
+    padding: 2rem 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 4px solid #ffffff;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.15)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.15)"/><circle cx="40" cy="70" r="2" fill="rgba(255,255,255,0.15)"/><circle cx="90" cy="80" r="1" fill="rgba(255,255,255,0.15)"/></svg>');
+    opacity: 0.4;
+}
+
+.header-content {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Thème clair – tout le texte dans la bande noire du header en blanc (page Jordan) */
+body:not(.dark-theme) header .header-content,
+body:not(.dark-theme) header .header-content * {
+    color: #ffffff !important;
+}
+
+.home-link {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.home-link:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(-5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    font-size: 3.5rem;
+    font-weight: bold;
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 255, 255, 0.3);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    opacity: 0.95;
+    font-weight: 300;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Player Card - Thème rouge */
+.intro-section {
+    margin: 3rem 0;
+}
+
+.player-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(204, 0, 0, 0.3) 0%, rgba(139, 0, 0, 0.3) 100%);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 40px rgba(204, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.player-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.jersey-number {
+    font-size: 8rem;
+    font-weight: bold;
+    color: #ff4d4d; /* Numéro rouge */
+    text-shadow: 0 0 18px rgba(255, 80, 120, 0.9);
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+    border: 4px solid rgba(255, 80, 120, 0.8);
+    border-radius: 20px;
+    padding: 1rem;
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(40, 0, 0, 0.9) 0%, rgba(120, 0, 0, 0.9) 100%);
+}
+
+/* Icône Jumpman au-dessus du numéro (utilise le même fichier PNG que les autres pages) */
+.player-logo-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 0.8rem;
+    background-image: url('air-jordan-logo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Clair : logo foncé, Sombre : logo clair (inversion) */
+body:not(.dark-theme) .player-logo-icon {
+    filter: invert(0);
+}
+
+body.dark-theme .player-logo-icon {
+    filter: invert(1);
+}
+
+.player-card h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Bande rouge autour du nom – Jordan */
+body[data-page="jordan"] .player-card h2 {
+    display: inline-block;
+    padding: 0.4rem 1.4rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff4d4d 0%, #cc0000 50%, #ff8080 100%);
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 80, 120, 0.9);
+}
+
+.position {
+    font-size: 1.3rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.career {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    position: relative;
+    z-index: 1;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin: 3rem 0 2rem 0;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7), 0 0 15px rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Stats Table - Thème rouge */
+.stats-section {
+    margin: 3rem 0;
+}
+
+.stats-table-container {
+    overflow-x: auto;
+    background: linear-gradient(135deg, rgba(204, 0, 0, 0.25) 0%, rgba(139, 0, 0, 0.25) 100%);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 30px rgba(204, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+}
+
+.stats-table thead {
+    background: linear-gradient(135deg, #cc0000 0%, #8b0000 100%);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.stats-table th {
+    padding: 1rem;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.stats-table td {
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.stats-table tbody tr {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stats-table tbody tr:hover {
+    background: rgba(204, 0, 0, 0.4);
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 20px rgba(204, 0, 0, 0.3);
+}
+
+.stats-table tbody tr:nth-child(even) {
+    background: rgba(139, 0, 0, 0.15);
+}
+
+.stats-table tbody tr:nth-child(even):hover {
+    background: rgba(204, 0, 0, 0.5);
+}
+
+/* Team Abbreviations */
+.stats-table td:nth-child(2) {
+    font-weight: bold;
+    color: #ffffff;
+    font-size: 1.1rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* Highlights Section */
+.highlights-section {
+    margin: 4rem 0;
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.highlight-card {
+    background: linear-gradient(135deg, rgba(204, 0, 0, 0.3) 0%, rgba(139, 0, 0, 0.3) 100%);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5), 0 0 20px rgba(204, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.highlight-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 30px rgba(204, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.highlight-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.highlight-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.highlight-card p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* Legend Section */
+.legend-section {
+    margin: 4rem 0;
+}
+
+.legend-content {
+    background: linear-gradient(135deg, rgba(204, 0, 0, 0.25) 0%, rgba(139, 0, 0, 0.25) 100%);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 30px rgba(204, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+}
+
+.legend-text {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    opacity: 0.95;
+}
+
+.legend-stats {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.legend-stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    background: rgba(139, 0, 0, 0.3);
+    border-radius: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    min-width: 150px;
+    transition: transform 0.3s ease;
+}
+
+.legend-stat-item:hover {
+    transform: scale(1.1);
+    background: rgba(204, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.legend-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 255, 255, 0.3);
+    margin-bottom: 0.5rem;
+}
+
+.legend-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, #8b0000 0%, #cc0000 100%);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+    border-top: 4px solid #ffffff;
+}
+
+footer p {
+    font-size: 1rem;
+    opacity: 0.95;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .jersey-number {
+        font-size: 5rem;
+    }
+
+    .player-card h2 {
+        font-size: 1.8rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .stats-table {
+        font-size: 0.85rem;
+    }
+
+    .stats-table th,
+    .stats-table td {
+        padding: 0.7rem 0.5rem;
+    }
+
+    .highlights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .legend-stats {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .stats-table {
+        font-size: 0.75rem;
+    }
+
+    .stats-table th,
+    .stats-table td {
+        padding: 0.5rem 0.3rem;
+    }
+
+    .legend-text {
+        font-size: 1rem;
+    }
+}
+
+/* Basketball court pattern background effect - Rouge */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(255, 255, 255, 0.05) 2px,
+            rgba(255, 255, 255, 0.05) 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 2px,
+            rgba(255, 255, 255, 0.05) 2px,
+            rgba(255, 255, 255, 0.05) 4px
+        );
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Effet de brillance rouge */
+body::after {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(204, 0, 0, 0.1) 0%, transparent 50%);
+    animation: pulse 4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.1);
+    }
+}
+
+/* =======================
+   JORDAN – Très peu de triangles rouges, 2–3x plus petits, positions aléatoires
+   ======================= */
+body.dark-theme {
+    background-color: #000000 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(206,17,65,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(255,80,120,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(206,17,65,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(206,17,65,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(255,80,120,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(206,17,65,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(206,17,65,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(255,80,120,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(206,17,65,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(206,17,65,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(255,80,120,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(206,17,65,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+
+body:not(.dark-theme) {
+    background-color: #ffffff !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(206,17,65,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(255,80,120,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(206,17,65,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(206,17,65,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(255,80,120,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(206,17,65,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(206,17,65,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(255,80,120,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(206,17,65,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(206,17,65,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(255,80,120,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(206,17,65,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+
+/* On neutralise les motifs grille en sombre */
+body.dark-theme::before,
+body.dark-theme::after {
+    background: none;
+    animation: none;
+}

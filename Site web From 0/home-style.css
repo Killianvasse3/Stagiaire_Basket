@@ -1,0 +1,1281 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+    transition: background 0.3s ease;
+}
+
+/* Bouton Toggle Thème - Style identique au chatbot-open-btn */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+    color: #000000;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    animation: slideInLeft 0.5s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(0, 0, 0, 0.3);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+/* Thème sombre - fond noir avec lune blanche */
+body.dark-theme .theme-toggle {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2), 0 0 20px rgba(255, 255, 255, 0.1);
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.3);
+}
+
+body.dark-theme .theme-toggle:hover {
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3), 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+.theme-icon {
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover .theme-icon {
+    transform: rotate(20deg);
+}
+
+/* Thème Sombre - Accueil (Orange) */
+body.dark-theme {
+    background: #000000 !important;
+}
+
+body.dark-theme .basketball-court {
+    background: #000000 !important;
+    position: relative;
+}
+
+body.dark-theme .basketball-court {
+    background: #000000 !important;
+}
+
+/* Petits triangles ORANGE – très peu, 2–3x plus petits, positions aléatoires (accueil) */
+body.dark-theme .basketball-court::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(255,107,53,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(255,140,80,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(255,107,53,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(255,107,53,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(255,140,80,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(255,107,53,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(255,107,53,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(255,140,80,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(255,107,53,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(255,107,53,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(255,140,80,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(255,107,53,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    z-index: -1;
+}
+
+body.dark-theme .basketball-court::after {
+    content: none;
+}
+
+/* Terrain de basket en arrière-plan */
+.basketball-court {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #ff6b35 0%, #f7931e 50%, #ff6b35 100%);
+    z-index: -2;
+    overflow: hidden;
+}
+
+/* Thème clair – Accueil : mêmes petits triangles ORANGE (très peu, aléatoires) */
+body:not(.dark-theme) .basketball-court::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(255,107,53,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(255,140,80,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(255,107,53,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(255,107,53,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(255,140,80,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(255,107,53,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(255,107,53,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(255,140,80,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(255,107,53,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(255,107,53,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(255,140,80,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(255,107,53,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    z-index: -1;
+}
+
+body:not(.dark-theme) .basketball-court::after {
+    content: none;
+}
+
+/* Lignes du terrain */
+.court-line {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Ligne centrale */
+.center-line {
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    transform: translateX(-50%);
+}
+
+/* Arc à trois points */
+.three-point-arc {
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    width: 600px;
+    height: 600px;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+    border-top: none;
+    border-left: none;
+    border-right: none;
+}
+
+.three-point-arc::after {
+    content: '';
+    position: absolute;
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    width: 600px;
+    height: 600px;
+    top: 0;
+    right: -600px;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    transform: rotateY(180deg);
+}
+
+/* Ligne de lancer franc */
+.free-throw-line {
+    width: 200px;
+    height: 4px;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+}
+
+/* Zone restrictive (key) */
+.key {
+    width: 200px;
+    height: 300px;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-right: none;
+    border-radius: 0 0 0 20px;
+}
+
+.key::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 300px;
+    top: 0;
+    right: -200px;
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-left: none;
+    border-radius: 0 0 20px 0;
+}
+
+/* Ligne de fond */
+.baseline {
+    width: 100%;
+    height: 4px;
+    bottom: 0;
+    left: 0;
+}
+
+/* Paniers */
+.hoop {
+    position: absolute;
+    top: 50%;
+    width: 60px;
+    height: 60px;
+    transform: translateY(-50%);
+}
+
+.left-hoop {
+    left: 10%;
+}
+
+.right-hoop {
+    right: 10%;
+}
+
+.rim {
+    width: 60px;
+    height: 60px;
+    border: 6px solid rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.rim::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+}
+
+.net {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 80px;
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.8) 0px,
+        rgba(255, 255, 255, 0.8) 2px,
+        transparent 2px,
+        transparent 8px
+    );
+    clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+    animation: net-sway 2s ease-in-out infinite;
+}
+
+@keyframes net-sway {
+    0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+    50% { transform: translateX(-50%) rotate(2deg); }
+}
+
+/* Overlay de contenu */
+.content-overlay {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(2px);
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.5) 100%);
+    backdrop-filter: blur(10px);
+}
+
+.main-title {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 255, 255, 0.3);
+    margin-bottom: 1rem;
+    letter-spacing: 3px;
+    animation: title-glow 3s ease-in-out infinite;
+}
+
+@keyframes title-glow {
+    0%, 100% { text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 255, 255, 0.3); }
+    50% { text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8), 0 0 50px rgba(255, 255, 255, 0.6); }
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #ffffff;
+    opacity: 0.95;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* Container principal */
+main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+/* Container des joueurs – transformé en carrousel horizontal */
+.players-container {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 3rem;
+    margin-bottom: 4rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+}
+
+.players-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.players-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.players-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+}
+
+.player-card {
+    flex: 0 0 360px;
+    scroll-snap-align: start;
+}
+
+/* Cartes des joueurs */
+.player-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 3rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.player-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: rotate 15s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.player-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 255, 255, 0.2);
+}
+
+.lebron-card {
+    border-left: 5px solid #1d428a;
+}
+
+.kobe-card {
+    border-left: 5px solid #552583;
+}
+
+.jordan-card {
+    border-left: 5px solid #ce1141;
+}
+
+.edwards-card {
+    border-left: 5px solid #007ac3;
+}
+
+.shai-card {
+    border-left: 5px solid #00bfa5;
+}
+
+.butler-card {
+    border-left: 5px solid #98002e;
+}
+
+.wembanyama-card {
+    border-left: 5px solid #c4ced4;
+}
+
+.curry-card {
+    border-left: 5px solid #1D428A;
+}
+
+.durant-card {
+    border-left: 5px solid #CE1141;
+}
+
+.lakers-card {
+    border-left: 5px solid #552583;
+}
+
+.celtics-card {
+    border-left: 5px solid #007A33;
+}
+
+.card-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.jersey-display {
+    font-size: 8rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 4px 4px 15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 255, 255, 0.4);
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.player-card h2 {
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.player-info {
+    font-size: 1.2rem;
+    color: #ffd700;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.player-description {
+    font-size: 1.1rem;
+    color: #ffffff;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.btn-view-stats {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-view-stats:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.2) 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Section statistiques rapides */
+.stats-preview {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 3rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+}
+
+.stats-preview h3 {
+    font-size: 2rem;
+    color: #ffffff;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.quick-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.quick-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.quick-stat:hover {
+    transform: scale(1.1);
+    background: rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.4);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 1rem;
+    color: #ffffff;
+    opacity: 0.9;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.5) 100%);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+footer p {
+    font-size: 1rem;
+    color: #ffffff;
+    opacity: 0.9;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .players-container {
+        grid-template-columns: 1fr;
+    }
+
+    .three-point-arc {
+        width: 400px;
+        height: 400px;
+    }
+
+    .three-point-arc::after {
+        width: 400px;
+        height: 400px;
+        right: -400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .jersey-display {
+        font-size: 5rem;
+    }
+
+    .player-card h2 {
+        font-size: 2rem;
+    }
+
+    .stats-preview h3 {
+        font-size: 1.5rem;
+    }
+
+    .quick-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    main {
+        padding: 2rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2rem;
+    }
+
+    .jersey-display {
+        font-size: 4rem;
+    }
+
+    .player-card {
+        padding: 2rem;
+    }
+
+    .quick-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+    }
+}
+
+/* ============================================
+   CHATBOT EXPERT BASKET
+   ============================================ */
+
+.chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 380px;
+    max-width: calc(100vw - 40px);
+    height: 600px;
+    max-height: calc(100vh - 40px);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 107, 53, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    overflow: hidden;
+    animation: slideInUp 0.5s ease-out;
+}
+
+/* Chatbot en thème sombre – interface noire (bulle d’ouverture inchangée) */
+body.dark-theme .chatbot-container {
+    background: #000000;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+body.dark-theme .chatbot-header {
+    background: linear-gradient(135deg, #111111 0%, #222222 100%);
+}
+
+body.dark-theme .chatbot-window {
+    background: #050505;
+}
+
+body.dark-theme .chatbot-messages {
+    background: transparent;
+}
+
+body.dark-theme .chatbot-messages .bot-message .message-content {
+    background: #111111;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Message de l’utilisateur : bulle entièrement orange en thème sombre */
+body.dark-theme .chatbot-messages .user-message .message-content {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    border: none;
+    box-shadow: 0 0 14px rgba(255, 107, 53, 0.9);
+}
+
+body.dark-theme .chatbot-input-container {
+    background: #000000;
+    border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+body.dark-theme #chatbotInput {
+    background: #050505;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+body.dark-theme #chatbotInput::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+body.dark-theme .chatbot-send-btn {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: #ffffff;
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.chatbot-header {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.chatbot-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chatbot-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.chatbot-icon {
+    font-size: 1.5rem;
+}
+
+.chatbot-toggle {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.chatbot-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Sélecteur de couleur pour les messages */
+.color-picker-container {
+    position: relative;
+}
+
+.color-picker-btn {
+    /* La couleur sera définie par le style inline JavaScript */
+    background-color: #ff6b35; /* Couleur par défaut orange - sera remplacée par le style inline */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+    font-size: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+.color-picker-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    /* Ne pas changer background-color au hover pour garder la couleur sélectionnée */
+}
+
+.color-picker-menu {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background: white;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 120px;
+    z-index: 1001;
+}
+
+.color-picker-menu.active {
+    display: flex;
+}
+
+.color-option {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.color-option:hover {
+    transform: scale(1.2);
+    border-color: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Thème sombre pour le menu de couleurs */
+body.dark-theme .color-picker-menu {
+    background: #1a1a1a;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body.dark-theme .color-option {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+body.dark-theme .color-option:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+}
+
+body.dark-theme .color-picker-btn {
+    border-color: rgba(255, 255, 255, 0.4);
+    /* La couleur de fond sera définie par le style inline JavaScript */
+}
+
+body.dark-theme .color-picker-btn:hover {
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+.chatbot-window {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chatbot-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(248, 249, 250, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.chatbot-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chatbot-messages::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+}
+
+.chatbot-messages::-webkit-scrollbar-thumb {
+    background: rgba(255, 107, 53, 0.5);
+    border-radius: 3px;
+}
+
+.chatbot-messages::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 107, 53, 0.7);
+}
+
+.chatbot-messages .message {
+    display: flex;
+    gap: 10px;
+    animation: fadeInMessage 0.3s ease-in;
+}
+
+@keyframes fadeInMessage {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chatbot-messages .user-message {
+    flex-direction: row-reverse;
+}
+
+.chatbot-messages .message-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.chatbot-messages .user-message .message-avatar {
+    background: #000000;
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.chatbot-messages .message-content {
+    max-width: 75%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    font-size: 0.95rem;
+}
+
+.chatbot-messages .user-message .message-content {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 0 14px rgba(255, 107, 53, 0.7);
+}
+
+/* Couleurs personnalisées pour les messages utilisateur */
+.chatbot-messages .user-message .message-content.color-red {
+    background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%) !important;
+    box-shadow: 0 0 14px rgba(255, 68, 68, 0.7) !important;
+}
+
+.chatbot-messages .user-message .message-content.color-pink {
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%) !important;
+    box-shadow: 0 0 14px rgba(255, 105, 180, 0.7) !important;
+}
+
+.chatbot-messages .user-message .message-content.color-orange {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%) !important;
+    box-shadow: 0 0 14px rgba(255, 107, 53, 0.7) !important;
+}
+
+.chatbot-messages .user-message .message-content.color-yellow {
+    background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%) !important;
+    color: #000000 !important;
+    box-shadow: 0 0 14px rgba(255, 215, 0, 0.7) !important;
+}
+
+.chatbot-messages .user-message .message-content.color-blue {
+    background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%) !important;
+    box-shadow: 0 0 14px rgba(74, 144, 226, 0.7) !important;
+}
+
+.chatbot-messages .user-message .message-content.color-green {
+    background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%) !important;
+    box-shadow: 0 0 14px rgba(76, 175, 80, 0.7) !important;
+}
+
+.chatbot-messages .user-message .message-content.color-purple {
+    background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%) !important;
+    box-shadow: 0 0 14px rgba(156, 39, 176, 0.7) !important;
+}
+
+.chatbot-messages .bot-message .message-content {
+    background: white;
+    color: #333;
+    border: 1px solid rgba(255, 107, 53, 0.2);
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.chatbot-messages .message-content p {
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.chatbot-messages .message.loading .message-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid rgba(255, 107, 53, 0.2);
+}
+
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff6b35;
+    animation: typing 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.7;
+    }
+    30% {
+        transform: translateY(-8px);
+        opacity: 1;
+    }
+}
+
+.chatbot-messages .error-message {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+    border: 1px solid #fecaca !important;
+}
+
+.chatbot-input-container {
+    padding: 15px;
+    background: white;
+    border-top: 2px solid rgba(255, 107, 53, 0.2);
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+#chatbotInput {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid rgba(255, 107, 53, 0.3);
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    resize: none;
+    max-height: 120px;
+    transition: border-color 0.2s;
+    background: rgba(248, 249, 250, 0.8);
+}
+
+#chatbotInput:focus {
+    outline: none;
+    border-color: #ff6b35;
+    background: white;
+}
+
+.chatbot-send-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+}
+
+/* Couleurs personnalisées pour le bouton Envoyer (mêmes palettes que les messages) */
+.chatbot-send-btn.color-red {
+    background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%) !important;
+    box-shadow: 0 4px 12px rgba(255, 68, 68, 0.7) !important;
+}
+
+.chatbot-send-btn.color-pink {
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%) !important;
+    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.7) !important;
+}
+
+.chatbot-send-btn.color-orange {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%) !important;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.7) !important;
+}
+
+.chatbot-send-btn.color-yellow {
+    background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%) !important;
+    color: #000000 !important;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.7) !important;
+}
+
+.chatbot-send-btn.color-blue {
+    background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%) !important;
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.7) !important;
+}
+
+.chatbot-send-btn.color-green {
+    background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%) !important;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.7) !important;
+}
+
+.chatbot-send-btn.color-purple {
+    background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%) !important;
+    box-shadow: 0 4px 12px rgba(156, 39, 176, 0.7) !important;
+}
+
+.chatbot-send-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(255, 107, 53, 0.5);
+}
+
+.chatbot-send-btn:active {
+    transform: scale(0.95);
+}
+
+.chatbot-send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Responsive pour le chatbot */
+@media (max-width: 768px) {
+    .chatbot-container {
+        width: calc(100vw - 20px);
+        height: calc(100vh - 20px);
+        bottom: 10px;
+        right: 10px;
+        border-radius: 15px;
+    }
+
+    .chatbot-messages .message-content {
+        max-width: 85%;
+    }
+}
+
+@media (max-width: 480px) {
+    .chatbot-container {
+        width: 100vw;
+        height: 100vh;
+        bottom: 0;
+        right: 0;
+        border-radius: 0;
+    }
+
+    .chatbot-header {
+        border-radius: 0;
+    }
+}
+
+/* Bouton pour rouvrir le chatbot */
+.chatbot-open-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.5), 0 0 20px rgba(255, 107, 53, 0.3);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    animation: slideInRight 0.5s ease-out;
+}
+
+/* Bouton d'ouverture en thème sombre : bulle orange, texte noir */
+body.dark-theme .chatbot-open-btn {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: #000000;
+    text-shadow: none;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.chatbot-open-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(255, 107, 53, 0.6), 0 0 25px rgba(255, 107, 53, 0.4);
+}
+
+.chatbot-open-btn:active {
+    transform: scale(0.95);
+}
+
+.chatbot-open-icon {
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chatbot-open-text {
+    font-size: 1rem;
+}
+
+/* Responsive pour le bouton d'ouverture */
+@media (max-width: 768px) {
+    .chatbot-open-btn {
+        bottom: 10px;
+        right: 10px;
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    .chatbot-open-icon {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .chatbot-open-btn {
+        bottom: 10px;
+        right: 10px;
+        padding: 10px 18px;
+        font-size: 0.85rem;
+    }
+
+    .chatbot-open-text {
+        display: none;
+    }
+
+    .chatbot-open-icon {
+        font-size: 1.5rem;
+    }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Star du Basket</title>
+    <link rel="stylesheet" href="home-style.css">
+</head>
+<body>
+    <div class="basketball-court">
+        <!-- Lignes du terrain -->
+        <div class="court-line center-line"></div>
+        <div class="court-line three-point-arc"></div>
+        <div class="court-line free-throw-line"></div>
+        <div class="court-line key"></div>
+        <div class="court-line baseline"></div>
+        
+        <!-- Panier -->
+        <div class="hoop left-hoop">
+            <div class="rim"></div>
+            <div class="net"></div>
+        </div>
+        <div class="hoop right-hoop">
+            <div class="rim"></div>
+            <div class="net"></div>
+        </div>
+    </div>
+
+    <div class="content-overlay">
+        <header>
+            <h1 class="main-title">🏀 Star du Basket 🏀</h1>
+            <p class="subtitle">Découvrez les statistiques des plus grands joueurs de l'histoire</p>
+        </header>
+
+        <main>
+            <div class="players-container">
+                <div class="player-card lebron-card">
+                    <div class="card-content">
+                        <div class="jersey-display">23</div>
+                        <h2>LeBron James</h2>
+                        <p class="player-info">The King • 4x Champion NBA</p>
+                        <p class="player-description">
+                            Considéré comme l'un des plus grands joueurs de tous les temps, 
+                            LeBron James continue d'écrire l'histoire avec sa longévité exceptionnelle.
+                        </p>
+                        <a href="lebron.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+
+                <div class="player-card jordan-card">
+                    <div class="card-content">
+                        <div class="jersey-display">23</div>
+                        <h2>Michael Jordan</h2>
+                        <p class="player-info">Air Jordan • 6x Champion NBA</p>
+                        <p class="player-description">
+                            La légende absolue du basket-ball. Michael Jordan a révolutionné 
+                            le jeu et reste une icône intemporelle du sport.
+                        </p>
+                        <a href="jordan.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-preview">
+                <h3>Statistiques en Bref</h3>
+                <div class="quick-stats">
+                    <div class="quick-stat">
+                        <span class="stat-number">30.1</span>
+                        <span class="stat-label">PPG (Jordan)</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number">27.1</span>
+                        <span class="stat-label">PPG (LeBron)</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Titres NBA (Jordan)</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number">4</span>
+                        <span class="stat-label">Titres NBA (LeBron)</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2024 - Star du Basket | Explorez l'histoire de la NBA</p>
+        </footer>
+    </div>
+
+    <!-- Chatbot Expert Basket -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header" id="chatbotHeader">
+            <div class="chatbot-title">
+                <span class="chatbot-icon">🏀</span>
+                <span>Expert Basket</span>
+            </div>
+            <button class="chatbot-toggle" id="chatbotToggle">−</button>
+        </div>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">🏀</div>
+                    <div class="message-content">
+                        <p>Salut ! Je suis ton expert en basket-ball ! 🏀<br><br>Je connais tout sur la NBA, les joueurs, les statistiques, l'histoire du basket, les techniques, les règles, et bien plus encore. Pose-moi n'importe quelle question !</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input-container">
+                <textarea 
+                    id="chatbotInput" 
+                    placeholder="Posez votre question sur le basket..."
+                    rows="1"
+                ></textarea>
+                <button id="chatbotSend" class="chatbot-send-btn" title="Envoyer">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton pour rouvrir le chatbot -->
+    <button class="chatbot-open-btn" id="chatbotOpenBtn" style="display: none;">
+        <span class="chatbot-open-icon">🏀</span>
+        <span class="chatbot-open-text">Expert Basket</span>
+    </button>
+
+    <!-- Charger le chatbot uniquement en local (pas en production) -->
+    <script>
+        // Charger le chatbot uniquement si on est en localhost
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            const script = document.createElement('script');
+            script.src = 'basket-chatbot.js';
+            document.body.appendChild(script);
+        } else {
+            // En production, cacher le chatbot
+            const chatbotContainer = document.getElementById('chatbotContainer');
+            const chatbotOpenBtn = document.getElementById('chatbotOpenBtn');
+            if (chatbotContainer) chatbotContainer.style.display = 'none';
+            if (chatbotOpenBtn) chatbotOpenBtn.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adou Thiero - Lakers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" title="Basculer le thème" style="position: fixed; top: 20px; left: 20px; background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%); color: #000000; border: none; border-radius: 50px; padding: 15px 25px; display: flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); z-index: 1000; font-size: 1rem; font-weight: bold;"><span class="theme-icon" style="font-size: 1.5rem;">☀️</span></button>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="home-link">← Retour à l'accueil</a>
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                <a href="bronny-james.html" style="color: #ffffff; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.2); border-radius: 25px;">← Précédent: Bronny James</a>
+                <a href="christian-koloko.html" style="color: #ffffff; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.2); border-radius: 25px;">Suivant: Koloko →</a>
+            </div>
+            <h1>🏀 Adou Thiero</h1>
+            <p class="subtitle">Los Angeles Lakers • #1</p>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <div class="intro-section">
+                <div class="player-card">
+                    <div class="player-logo-icon logo-smart"></div>
+                    <div class="jersey-number">1</div>
+                    <h2>Adou Thiero</h2>
+                    <p class="position">Small Forward</p>
+                    <p class="career">Carrière NBA: 2024 - Présent • Lakers 2025-26</p>
+                </div>
+            </div>
+            <section class="bio-section">
+                <h2 class="section-title">📖 Biographie</h2>
+                <div class="bio-content">
+                    <p>Adou Thiero est né le 20 mai 2004 à Dakar, Sénégal. Il grandit aux États-Unis (Pennsylvanie) et se fait remarquer au lycée (Quaker Valley, puis Kentucky en NCAA) comme ailier athlétique et défenseur. À Kentucky (2022-24), il progresse : 7,2 points et 5,0 rebonds en 2023-24.</p>
+                    <p>Il se présente à la draft 2024 et signe avec les Lakers (contrat two-way puis standard). Son physique, son aile et sa défense en font un profil « 3-and-D » en devenir.</p>
+                    <p>En 2025-26 avec les Lakers, Thiero apporte énergie, défense et rebonds depuis le banc. Il incarne la relève athlétique de l'effectif.</p>
+                </div>
+            </section>
+            <section class="stats-section">
+                <h2 class="section-title">📊 Statistiques Détaillées</h2>
+                <div class="stats-table-container">
+                    <table class="stats-table">
+                        <thead><tr><th>Saison</th><th>Équipe</th><th>Matchs</th><th>Minutes</th><th>Points</th><th>Passes</th><th>Rebonds</th><th>Interceptions</th><th>Contres</th><th>% tir</th><th>% trois points</th><th>% lancer francs</th></tr></thead>
+                        <tbody><tr>
+                                <td>2024-25</td>
+                                <td>LAL</td>
+                                <td>38</td>
+                                <td>11.5</td>
+                                <td>3.2</td>
+                                <td>0.5</td>
+                                <td>2.1</td>
+                                <td>0.5</td>
+                                <td>0.4</td>
+                                <td>42.0%</td>
+                                <td>28.0%</td>
+                                <td>68.0%</td>
+                            </tr><tr><td>2025-26</td><td>LAL</td><td>—</td><td>13.0</td><td>4.0</td><td>0.6</td><td>2.5</td><td>0.6</td><td>0.5</td><td>43.0%</td><td>30.0%</td><td>70.0%</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="highlights-section">
+                <h2 class="section-title">🏆 Palmarès et Accomplissements</h2>
+                <div class="highlights-grid">
+                    <div class="highlight-card"><h3>🎓 Kentucky</h3><p>NCAA 2022-24</p></div>
+                    <div class="highlight-card"><h3>🇸🇳 Sénégal</h3><p>Origine</p></div>
+                    <div class="highlight-card"><h3>🟣 Lakers</h3><p>Rookie 2024</p></div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer><p>&copy; 2026 Star du Basket. Los Angeles Lakers 2025-26. Statistiques à jour jusqu'à la saison 2025-26.</p></footer>
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        body.setAttribute('data-page', 'lakers');
+        function applyTheme(isDark) {
+            if (isDark) { body.classList.add('dark-theme'); themeToggle.querySelector('.theme-icon').textContent = '🌙'; themeToggle.style.background = 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)'; themeToggle.style.color = '#ffffff'; }
+            else { body.classList.remove('dark-theme'); themeToggle.querySelector('.theme-icon').textContent = '☀️'; themeToggle.style.background = 'linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%)'; themeToggle.style.color = '#000000'; }
+        }
+        applyTheme(localStorage.getItem('darkTheme') === 'enabled');
+        themeToggle.addEventListener('click', () => { body.classList.toggle('dark-theme'); applyTheme(body.classList.contains('dark-theme')); localStorage.setItem('darkTheme', body.classList.contains('dark-theme') ? 'enabled' : 'disabled'); });
+    </script>
+</body>
+</html>

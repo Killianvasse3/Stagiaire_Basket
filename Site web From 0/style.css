@@ -1,0 +1,896 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Thème clair par défaut : fond blanc pour les pages joueurs */
+    background: #ffffff;
+    background-attachment: fixed;
+    color: #000000;
+    line-height: 1.6;
+    min-height: 100vh;
+    transition: background 0.3s ease;
+    position: relative;
+}
+
+/* =========================
+   THÈME CLAIR – TEXTE NOIR
+   (pages joueurs uniquement)
+   ========================= */
+
+/* Sous-titres et textes généraux */
+body:not(.dark-theme) header h1,
+body:not(.dark-theme) .subtitle,
+body:not(.dark-theme) .career,
+body:not(.dark-theme) .bio-content p,
+body:not(.dark-theme) .highlights-section p,
+body:not(.dark-theme) .legend-text,
+body:not(.dark-theme) footer p {
+    color: #000000;
+}
+
+/* Tableaux de stats */
+body:not(.dark-theme) .stats-table th,
+body:not(.dark-theme) .stats-table td {
+    color: #000000;
+}
+
+/* Thème clair : bordures des lignes du tableau en noir */
+body:not(.dark-theme) .stats-table th,
+body:not(.dark-theme) .stats-table td {
+    border-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Thème sombre : chiffres/statistiques en blanc */
+body.dark-theme .stats-table th,
+body.dark-theme .stats-table td {
+    color: #ffffff;
+}
+
+/* Thème sombre : durée de carrière en blanc */
+body.dark-theme .career {
+    color: #ffffff;
+}
+
+/* Liens de navigation haut de page (Précédent / Suivant) */
+body:not(.dark-theme) .home-link {
+    color: #000000;
+    background: rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+/* Bouton Toggle Thème - Style identique au chatbot-open-btn */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+    color: #000000;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    animation: slideInLeft 0.5s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(0, 0, 0, 0.3);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+/* Thème sombre - fond noir avec lune blanche */
+body.dark-theme .theme-toggle {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2), 0 0 20px rgba(255, 255, 255, 0.1);
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.3);
+}
+
+body.dark-theme .theme-toggle:hover {
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3), 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+.theme-icon {
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover .theme-icon {
+    transform: rotate(20deg);
+}
+
+/* Thème sombre – base */
+body.dark-theme {
+    background-color: #000000;
+    background-attachment: fixed;
+}
+
+/* Motif : très peu de triangles, 2–3x plus petits, positions aléatoires (tuile 180×180) */
+
+/* LeBron : triangles jaunes/or */
+body.dark-theme[data-page="lebron"],
+body:not(.dark-theme)[data-page="lebron"] {
+    background-color: var(--page-bg, #000000) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(255,215,0,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(255,255,100,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(255,215,0,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(255,215,0,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(255,255,100,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(255,215,0,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(255,215,0,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(255,255,100,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(255,215,0,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(255,215,0,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(255,255,100,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(255,215,0,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+body:not(.dark-theme)[data-page="lebron"] { --page-bg: #ffffff; background-color: #ffffff !important; }
+
+/* Kobe : triangles dorés */
+body.dark-theme[data-page="kobe"],
+body:not(.dark-theme)[data-page="kobe"] {
+    background-color: var(--page-bg, #000000) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(184,134,11,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(255,215,128,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(184,134,11,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(184,134,11,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(255,215,128,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(184,134,11,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(184,134,11,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(255,215,128,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(184,134,11,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(184,134,11,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(255,215,128,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(184,134,11,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+body:not(.dark-theme)[data-page="kobe"] { --page-bg: #ffffff; background-color: #ffffff !important; }
+
+/* Jordan : triangles rouges */
+body.dark-theme[data-page="jordan"],
+body:not(.dark-theme)[data-page="jordan"] {
+    background-color: var(--page-bg, #000000) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(206,17,65,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(255,80,120,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(206,17,65,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(206,17,65,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(255,80,120,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(206,17,65,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(206,17,65,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(255,80,120,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(206,17,65,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(206,17,65,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(255,80,120,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(206,17,65,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+body:not(.dark-theme)[data-page="jordan"] { --page-bg: #ffffff; background-color: #ffffff !important; }
+
+/* Anthony Edwards : triangles bleus */
+body.dark-theme[data-page="edwards"],
+body:not(.dark-theme)[data-page="edwards"] {
+    background-color: var(--page-bg, #000000) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(0,122,195,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(78,185,255,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(0,122,195,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(0,122,195,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(78,185,255,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(0,122,195,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(0,122,195,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(78,185,255,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(0,122,195,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(0,122,195,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(78,185,255,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(0,122,195,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+body:not(.dark-theme)[data-page="edwards"] { --page-bg: #ffffff; background-color: #ffffff !important; }
+
+/* Shai : triangles turquoise */
+body.dark-theme[data-page="shai"],
+body:not(.dark-theme)[data-page="shai"] {
+    background-color: var(--page-bg, #000000) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(0,191,165,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(0,255,210,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(0,191,165,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(0,191,165,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(0,255,210,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(0,191,165,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(0,191,165,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(0,255,210,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(0,191,165,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(0,191,165,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(0,255,210,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(0,191,165,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+body:not(.dark-theme)[data-page="shai"] { --page-bg: #ffffff; background-color: #ffffff !important; }
+
+/* Jimmy Butler : triangles rouge/orange */
+body.dark-theme[data-page="butler"],
+body:not(.dark-theme)[data-page="butler"] {
+    background-color: var(--page-bg, #000000) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(152,0,46,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(249,160,27,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(152,0,46,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(152,0,46,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(249,160,27,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(152,0,46,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(152,0,46,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(249,160,27,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(152,0,46,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(152,0,46,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(249,160,27,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(152,0,46,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+body:not(.dark-theme)[data-page="butler"] { --page-bg: #ffffff; background-color: #ffffff !important; }
+
+/* Victor Wembanyama : triangles argentés */
+body.dark-theme[data-page="wembanyama"],
+body:not(.dark-theme)[data-page="wembanyama"] {
+    background-color: var(--page-bg, #000000) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(196,206,212,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(220,225,230,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(196,206,212,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(196,206,212,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(220,225,230,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(196,206,212,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(196,206,212,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(220,225,230,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(196,206,212,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(196,206,212,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(220,225,230,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(196,206,212,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+body:not(.dark-theme)[data-page="wembanyama"] { --page-bg: #ffffff; background-color: #ffffff !important; }
+
+/* Stephen Curry : triangles BLEU/OR (Golden State Warriors) */
+body.dark-theme[data-page="curry"],
+body:not(.dark-theme)[data-page="curry"] {
+    background-color: var(--page-bg, #000000) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(29,66,138,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(255,199,44,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(29,66,138,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(29,66,138,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(255,199,44,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(29,66,138,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(29,66,138,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(255,199,44,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(29,66,138,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(29,66,138,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(255,199,44,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(29,66,138,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+body:not(.dark-theme)[data-page="curry"] { --page-bg: #ffffff; background-color: #ffffff !important; }
+
+/* Kevin Durant : triangles Houston Rockets (rouge / noir) */
+body.dark-theme[data-page="durant"],
+body:not(.dark-theme)[data-page="durant"] {
+    background-color: var(--page-bg, #000000) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(206,17,65,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(0,0,0,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(206,17,65,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(206,17,65,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(0,0,0,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(206,17,65,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(206,17,65,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(0,0,0,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(206,17,65,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(0,0,0,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(0,0,0,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(206,17,65,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+body:not(.dark-theme)[data-page="durant"] { --page-bg: #ffffff; background-color: #ffffff !important; }
+
+/* Lakers : triangles violet / or (Los Angeles Lakers) */
+body.dark-theme[data-page="lakers"],
+body:not(.dark-theme)[data-page="lakers"] {
+    background-color: var(--page-bg, #000000) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(85,37,131,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(249,160,27,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(85,37,131,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(249,160,27,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(85,37,131,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(249,160,27,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(85,37,131,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(249,160,27,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(85,37,131,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(249,160,27,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(85,37,131,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(249,160,27,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+body:not(.dark-theme)[data-page="lakers"] { --page-bg: #ffffff; background-color: #ffffff !important; }
+
+/* Celtics : triangles vert / or (Boston Celtics) */
+body.dark-theme[data-page="celtics"],
+body:not(.dark-theme)[data-page="celtics"] {
+    background-color: var(--page-bg, #000000) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='12,19 20,19 16,12' fill='rgba(0,122,51,0.5)'/%3E%3Cpolygon points='68,6 76,6 72,0' fill='rgba(186,150,83,0.4)'/%3E%3Cpolygon points='125,92 133,92 129,85' fill='rgba(0,122,51,0.35)'/%3E%3Cpolygon points='18,118 26,118 22,111' fill='rgba(186,150,83,0.4)'/%3E%3Cpolygon points='82,48 90,48 86,41' fill='rgba(0,122,51,0.3)'/%3E%3Cpolygon points='5,68 13,68 9,61' fill='rgba(186,150,83,0.45)'/%3E%3Cpolygon points='108,30 116,30 112,23' fill='rgba(0,122,51,0.35)'/%3E%3Cpolygon points='55,142 63,142 59,135' fill='rgba(186,150,83,0.25)'/%3E%3Cpolygon points='138,78 146,78 142,71' fill='rgba(0,122,51,0.4)'/%3E%3Cpolygon points='72,108 80,108 76,101' fill='rgba(0,122,51,0.3)'/%3E%3Cpolygon points='32,38 40,38 36,31' fill='rgba(186,150,83,0.28)'/%3E%3Cpolygon points='115,132 123,132 119,125' fill='rgba(0,122,51,0.25)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+body:not(.dark-theme)[data-page="celtics"] { --page-bg: #ffffff; background-color: #ffffff !important; }
+
+/* Pages Celtics : header toujours en blanc ; carte joueur : blanc (fond sombre) / noir (fond clair) */
+body[data-page="celtics"] header .subtitle,
+body[data-page="celtics"] header h1,
+body[data-page="celtics"] header .player-first-name,
+body.effectif-celtics header .subtitle,
+body.effectif-celtics header h1,
+body.effectif-celtics header .player-first-name { color: #ffffff !important; }
+body[data-page="celtics"].dark-theme .player-card h2,
+body[data-page="celtics"].dark-theme .player-card .player-first-name,
+body.effectif-celtics.dark-theme .player-card h2,
+body.effectif-celtics.dark-theme .player-card .player-first-name { color: #ffffff !important; }
+body[data-page="celtics"]:not(.dark-theme) .player-card h2,
+body[data-page="celtics"]:not(.dark-theme) .player-card .player-first-name,
+body.effectif-celtics:not(.dark-theme) .player-card h2,
+body.effectif-celtics:not(.dark-theme) .player-card .player-first-name { color: #000000 !important; }
+
+/* Header Styles */
+header {
+    background: #000000;
+    padding: 2rem 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="70" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+    opacity: 0.3;
+}
+
+.header-content {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Thème clair – tout le texte dans la bande noire du header en blanc */
+body:not(.dark-theme) header .header-content,
+body:not(.dark-theme) header .header-content * {
+    color: #ffffff !important;
+}
+
+.home-link {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.home-link:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(-5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #ffffff; /* Noms tout en haut toujours en blanc */
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Player Card */
+.intro-section {
+    margin: 3rem 0;
+}
+
+.player-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.player-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.jersey-number {
+    font-size: 8rem;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Icônes logo au-dessus du numéro (images) */
+.player-logo-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 0.75rem;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Fichiers à fournir dans le même dossier : king-james-logo.png, black-mamba-logo.png, air-jordan-logo.png */
+.logo-king {
+    background-image: url('king-james-logo.png');
+}
+
+.logo-mamba {
+    background-image: url('black-mamba-logo.png');
+}
+
+.logo-airjordan {
+    background-image: url('air-jordan-logo.png');
+}
+
+/* Logo Anthony Edwards – image (noir sur fond clair, inversé en thème sombre) */
+.logo-edwards {
+    background-image: url('anthony-edwards-logo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.logo-edwards::before {
+    content: none;
+}
+
+/* Logo Shai Gilgeous-Alexander – image SGA (or sur fond sombre, inversé en thème clair) */
+.logo-shai {
+    background-image: url('shai-gilgeous-alexander-logo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.logo-shai::before {
+    content: none;
+}
+
+/* Logo Jimmy Butler – image JB + étoile (noir sur fond clair, inversé en thème sombre) */
+.logo-butler {
+    background-image: url('jimmy-butler-logo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.logo-butler::before {
+    content: none;
+}
+
+/* Logo Victor Wembanyama – image basket + visage alien (noir sur fond clair, inversé en thème sombre) */
+.logo-wembanyama {
+    background-image: url('victor-wembanyama-logo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.logo-wembanyama::before {
+    content: none;
+}
+
+/* Logo Stephen Curry – image (noir sur fond clair, inversé en thème sombre) */
+.logo-curry {
+    background-image: url('stephen-curry-logo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.logo-curry::before {
+    content: none;
+}
+
+/* Logo Kevin Durant – placeholder KD (texte) – Houston Rockets */
+.logo-durant {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #CE1141 0%, #000000 100%);
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+}
+
+.logo-durant::before {
+    content: 'KD';
+}
+
+/* Thème clair : logos noirs (images supposées noires sur fond clair) */
+body:not(.dark-theme) .player-logo-icon {
+    filter: invert(0);
+}
+
+/* Thème sombre : logos blancs (on inverse les couleurs)
+   (sauf logos texte Edwards / Shai qui gardent leurs couleurs) */
+body.dark-theme .player-logo-icon {
+    filter: invert(1);
+}
+
+/* Logos en image : inversés en thème sombre (noir → blanc) */
+body.dark-theme .logo-butler,
+body.dark-theme .logo-curry,
+body.dark-theme .logo-edwards,
+body.dark-theme .logo-wembanyama,
+body.dark-theme .logo-durant,
+body.dark-theme .logo-luka,
+body.dark-theme .logo-reaves,
+body.dark-theme .logo-rui,
+body.dark-theme .logo-ayton,
+body.dark-theme .logo-smart {
+    filter: invert(1);
+}
+
+/* Logo SGA : en thème sombre on garde l’original (doré sur fond sombre) */
+body.dark-theme .logo-shai {
+    filter: none;
+}
+
+.player-card h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Bandes autour du nom par joueur */
+body[data-page="lebron"] .player-card h2 {
+    display: inline-block;
+    padding: 0.4rem 1.4rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffe766 0%, #ffd700 50%, #ffea8a 100%); /* bande jaune */
+    color: #000000;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+}
+
+body[data-page="kobe"] .player-card h2 {
+    display: inline-block;
+    padding: 0.4rem 1.4rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f5e1a4 0%, #d4af37 45%, #f7d774 100%); /* vrai doré */
+    color: #000000;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.9);
+}
+
+body[data-page="kobe"] .jersey-number {
+    color: #d4af37; /* Numéro de maillot doré pour Kobe */
+}
+
+body[data-page="edwards"] .player-card h2 {
+    display: inline-block;
+    padding: 0.4rem 1.4rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #4da6ff 0%, #007ac3 50%, #66b3ff 100%); /* bande bleue */
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(0, 122, 195, 0.8);
+}
+
+body[data-page="edwards"] .jersey-number {
+    color: #007ac3; /* Numéro de maillot bleu pour Edwards */
+}
+
+body[data-page="shai"] .player-card h2 {
+    display: inline-block;
+    padding: 0.4rem 1.4rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #00bfa5 0%, #00796b 50%, #26c6da 100%); /* bande turquoise/bleu */
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(0, 191, 165, 0.8);
+}
+
+body[data-page="shai"] .jersey-number {
+    color: #00bfa5; /* Numéro turquoise pour Shai */
+}
+
+body[data-page="butler"] .player-card h2 {
+    display: inline-block;
+    padding: 0.4rem 1.4rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #c41e3a 0%, #98002e 50%, #f9a01b 100%); /* Miami Heat */
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(152, 0, 46, 0.85);
+}
+
+body[data-page="butler"] .jersey-number {
+    color: #98002e; /* Numéro rouge Miami pour Butler */
+}
+
+body[data-page="wembanyama"] .player-card h2 {
+    display: inline-block;
+    padding: 0.4rem 1.4rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #8a8d8f 0%, #c4ced4 50%, #e8eaed 100%); /* San Antonio Spurs */
+    color: #1a1a1a;
+    box-shadow: 0 0 15px rgba(196, 206, 212, 0.85);
+}
+
+body[data-page="wembanyama"] .jersey-number {
+    color: #c4ced4; /* Numéro argent Spurs pour Wembanyama */
+}
+
+body[data-page="curry"] .player-card h2 {
+    display: inline-block;
+    padding: 0.4rem 1.4rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #1D428A 0%, #FFC72C 50%, #1D428A 100%); /* Golden State Warriors */
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(29, 66, 138, 0.85);
+}
+
+body[data-page="curry"] .jersey-number {
+    color: #FFC72C; /* Numéro or Warriors pour Curry */
+}
+
+body[data-page="durant"] .player-card h2 {
+    display: inline-block;
+    padding: 0.4rem 1.4rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #CE1141 0%, #000000 50%, #CE1141 100%); /* Houston Rockets */
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(206, 17, 65, 0.5);
+}
+
+body[data-page="durant"] .jersey-number {
+    color: #CE1141; /* Numéro rouge Rockets pour Durant */
+}
+
+body[data-page="lakers"] .player-card h2 {
+    display: inline-block;
+    padding: 0.4rem 1.4rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #552583 0%, #F9A01B 50%, #552583 100%); /* Lakers violet / or */
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(249, 160, 27, 0.8);
+}
+
+body[data-page="lakers"] .jersey-number {
+    color: #F9A01B; /* Numéro or Lakers */
+}
+
+.position {
+    font-size: 1.3rem;
+    color: #ffd700;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.career {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin: 3rem 0 2rem 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    color: #ffd700;
+}
+
+/* Bio Section */
+.bio-section {
+    margin: 3rem 0;
+}
+
+.bio-content {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    line-height: 1.8;
+}
+
+.bio-content p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    text-align: justify;
+    color: #ffffff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.bio-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Stats Table */
+.stats-section {
+    margin: 3rem 0;
+}
+
+.stats-table-container {
+    overflow-x: auto;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+}
+
+.stats-table thead {
+    background: linear-gradient(135deg, #c8102e 0%, #1d428a 100%);
+}
+
+.stats-table th {
+    padding: 1rem;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stats-table td {
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color 0.3s ease;
+}
+
+.stats-table tbody tr {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stats-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.stats-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.stats-table tbody tr:nth-child(even):hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Team Abbreviations */
+.stats-table td:nth-child(2) {
+    font-weight: bold;
+    color: #ffd700;
+    font-size: 1.1rem;
+}
+
+/* Highlights Section */
+.highlights-section {
+    margin: 4rem 0;
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.highlight-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.highlight-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+}
+
+.highlight-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.highlight-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #ffd700;
+}
+
+.highlight-card p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Thème sombre – palmarès : texte en blanc (titres gardent leur couleur) */
+body.dark-theme .highlights-section .highlight-card {
+    color: #ffffff;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, #1d428a 0%, #c8102e 100%);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+}
+
+footer p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .jersey-number {
+        font-size: 5rem;
+    }
+
+    .player-card h2 {
+        font-size: 1.8rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .stats-table {
+        font-size: 0.85rem;
+    }
+
+    .stats-table th,
+    .stats-table td {
+        padding: 0.7rem 0.5rem;
+    }
+
+    .highlights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .stats-table {
+        font-size: 0.75rem;
+    }
+
+    .stats-table th,
+    .stats-table td {
+        padding: 0.5rem 0.3rem;
+    }
+}
+
+/* Basketball court pattern background effect - seulement en thème clair */
+body:not(.dark-theme)::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(255, 255, 255, 0.03) 2px,
+            rgba(255, 255, 255, 0.03) 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 2px,
+            rgba(255, 255, 255, 0.03) 2px,
+            rgba(255, 255, 255, 0.03) 4px
+        );
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Neutraliser les effets de fond en thème sombre pour les pages de joueurs */
+body.dark-theme[data-page="lebron"]::before,
+body.dark-theme[data-page="kobe"]::before,
+body.dark-theme[data-page="jordan"]::before,
+body.dark-theme[data-page="edwards"]::before,
+body.dark-theme[data-page="shai"]::before,
+body.dark-theme[data-page="butler"]::before,
+body.dark-theme[data-page="wembanyama"]::before,
+body.dark-theme[data-page="curry"]::before,
+body.dark-theme[data-page="durant"]::before,
+body.dark-theme[data-page="lakers"]::before {
+    background: none !important;
+}

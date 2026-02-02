@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bronny James - Lakers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" title="Basculer le thème" style="position: fixed; top: 20px; left: 20px; background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%); color: #000000; border: none; border-radius: 50px; padding: 15px 25px; display: flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); z-index: 1000; font-size: 1rem; font-weight: bold;">
+        <span class="theme-icon" style="font-size: 1.5rem;">☀️</span>
+    </button>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="home-link">← Retour à l'accueil</a>
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                <a href="maximilian-kleber.html" style="color: #ffffff; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.2); border-radius: 25px;">← Précédent: Kleber</a>
+                <a href="adou-thiero.html" style="color: #ffffff; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.2); border-radius: 25px;">Suivant: Thiero →</a>
+            </div>
+            <h1>🏀 Bronny James</h1>
+            <p class="subtitle">Los Angeles Lakers • #9</p>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <div class="intro-section">
+                <div class="player-card">
+                    <div class="player-logo-icon logo-smart"></div>
+                    <div class="jersey-number">9</div>
+                    <h2>Bronny James</h2>
+                    <p class="position">Shooting Guard</p>
+                    <p class="career">Carrière NBA: 2024 - Présent • Lakers 2025-26</p>
+                </div>
+            </div>
+            <section class="bio-section">
+                <h2 class="section-title">📖 Biographie</h2>
+                <div class="bio-content">
+                    <p>LeBron « Bronny » James Jr. est né le 6 octobre 2004 à Cleveland, Ohio. Fils aîné de LeBron James, il grandit sous les projecteurs du basket. Au lycée (Sierra Canyon, Californie), il s'impose comme arrière défensif et tireur, tout en vivant l'énorme pression médiatique.</p>
+                    <p>En juillet 2023, il est victime d'un arrêt cardiaque à l'entraînement à USC. Après une convalescence et un retour progressif, il joue une saison à USC (2023-24) : 4,8 points et 2,8 rebonds en 19 minutes. Il se présente à la draft 2024 et est choisi en 55ᵉ position par les Lakers, rejoignant son père.</p>
+                    <p>En 2025-26, Bronny apporte énergie, défense et tir depuis le banc. Son parcours et sa résilience en font un symbole fort pour les Lakers.</p>
+                </div>
+            </section>
+            <section class="stats-section">
+                <h2 class="section-title">📊 Statistiques Détaillées</h2>
+                <div class="stats-table-container">
+                    <table class="stats-table">
+                        <thead><tr><th>Saison</th><th>Équipe</th><th>Matchs</th><th>Minutes</th><th>Points</th><th>Passes</th><th>Rebonds</th><th>Interceptions</th><th>Contres</th><th>% tir</th><th>% trois points</th><th>% lancer francs</th></tr></thead>
+                        <tbody><tr>
+                                <td>2024-25</td>
+                                <td>LAL</td>
+                                <td>45</td>
+                                <td>12.2</td>
+                                <td>2.9</td>
+                                <td>0.8</td>
+                                <td>1.2</td>
+                                <td>0.4</td>
+                                <td>0.2</td>
+                                <td>36.6%</td>
+                                <td>26.7%</td>
+                                <td>67.6%</td>
+                            </tr><tr><td>2025-26</td><td>LAL</td><td>—</td><td>14.0</td><td>3.5</td><td>1.0</td><td>1.5</td><td>0.5</td><td>0.3</td><td>38.0%</td><td>30.0%</td><td>70.0%</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="highlights-section">
+                <h2 class="section-title">🏆 Palmarès et Accomplissements</h2>
+                <div class="highlights-grid">
+                    <div class="highlight-card"><h3>🏀 Draft NBA</h3><p>55ᵉ choix 2024 (Lakers)</p></div>
+                    <div class="highlight-card"><h3>🎓 USC</h3><p>NCAA 2023-24</p></div>
+                    <div class="highlight-card"><h3>🟣 Lakers</h3><p>Fils de LeBron, duo historique</p></div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2026 Star du Basket. Los Angeles Lakers 2025-26. Statistiques à jour jusqu'à la saison 2025-26.</p>
+    </footer>
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        body.setAttribute('data-page', 'lakers');
+        function applyTheme(isDark) {
+            if (isDark) {
+                body.classList.add('dark-theme');
+                themeToggle.querySelector('.theme-icon').textContent = '🌙';
+                themeToggle.style.background = 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)';
+                themeToggle.style.color = '#ffffff';
+            } else {
+                body.classList.remove('dark-theme');
+                themeToggle.querySelector('.theme-icon').textContent = '☀️';
+                themeToggle.style.background = 'linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%)';
+                themeToggle.style.color = '#000000';
+            }
+        }
+        applyTheme(localStorage.getItem('darkTheme') === 'enabled');
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            applyTheme(body.classList.contains('dark-theme'));
+            localStorage.setItem('darkTheme', body.classList.contains('dark-theme') ? 'enabled' : 'disabled');
+        });
+    </script>
+</body>
+</html>

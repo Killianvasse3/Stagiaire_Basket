@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chris Manon - Lakers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" title="Basculer le thème" style="position: fixed; top: 20px; left: 20px; background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%); color: #000000; border: none; border-radius: 50px; padding: 15px 25px; display: flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); z-index: 1000; font-size: 1rem; font-weight: bold;">
+        <span class="theme-icon" style="font-size: 1.5rem;">☀️</span>
+    </button>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="home-link">← Retour à l'accueil</a>
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                <a href="christian-koloko.html" style="color: #ffffff; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.2); border-radius: 25px;">← Précédent: Koloko</a>
+                <a href="index.html" style="color: #ffffff; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.2); border-radius: 25px;">Retour à l'accueil</a>
+            </div>
+            <h1>🏀 Chris Manon</h1>
+            <p class="subtitle">Los Angeles Lakers • #30</p>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <div class="intro-section">
+                <div class="player-card">
+                    <div class="player-logo-icon logo-smart"></div>
+                    <div class="jersey-number">30</div>
+                    <h2>Chris Manon</h2>
+                    <p class="position">Shooting Guard</p>
+                    <p class="career">Carrière NBA: 2024 - Présent • Lakers 2025-26</p>
+                </div>
+            </div>
+            <section class="bio-section">
+                <h2 class="section-title">📖 Biographie</h2>
+                <div class="bio-content">
+                    <p>Chris Manon est né le 17 juillet 2002 à New York. Il grandit au lycée (Cardinal Hayes, Bronx) puis rejoint l'université Cornell en NCAA (Ivy League). À Cornell (2020-24), il s'impose comme arrière défensif et marqueur : 12,5 points, 4,2 rebonds et 2,1 passes en 2023-24.</p>
+                    <p>Non drafté en 2024, il signe un contrat two-way avec les Lakers et alterne entre G-League et NBA. Son profil défensif et son travail lui valent une place dans la rotation.</p>
+                    <p>En 2025-26 avec les Lakers, Manon apporte la défense et l'énergie depuis le banc. Il incarne le parcours du joueur non drafté qui s'accroche en NBA.</p>
+                </div>
+            </section>
+            <section class="stats-section">
+                <h2 class="section-title">📊 Statistiques Détaillées</h2>
+                <div class="stats-table-container">
+                    <table class="stats-table">
+                        <thead><tr><th>Saison</th><th>Équipe</th><th>Matchs</th><th>Minutes</th><th>Points</th><th>Passes</th><th>Rebonds</th><th>Interceptions</th><th>Contres</th><th>% tir</th><th>% trois points</th><th>% lancer francs</th></tr></thead>
+                        <tbody><tr><td>2024-25</td><td>LAL</td><td>22</td><td>8.5</td><td>2.1</td><td>0.6</td><td>1.0</td><td>0.6</td><td>0.2</td><td>38.0%</td><td>30.0%</td><td>72.0%</td></tr><tr><td>2025-26</td><td>LAL</td><td>—</td><td>10.0</td><td>2.5</td><td>0.8</td><td>1.2</td><td>0.7</td><td>0.3</td><td>40.0%</td><td>32.0%</td><td>74.0%</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="highlights-section">
+                <h2 class="section-title">🏆 Palmarès et Accomplissements</h2>
+                <div class="highlights-grid">
+                    <div class="highlight-card"><h3>🎓 Cornell</h3><p>NCAA Ivy League 2020-24</p></div>
+                    <div class="highlight-card"><h3>🟣 Lakers</h3><p>Two-way puis standard</p></div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2026 Star du Basket. Los Angeles Lakers 2025-26. Statistiques à jour jusqu'à la saison 2025-26.</p>
+    </footer>
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        body.setAttribute('data-page', 'lakers');
+        function applyTheme(isDark) {
+            if (isDark) {
+                body.classList.add('dark-theme');
+                themeToggle.querySelector('.theme-icon').textContent = '🌙';
+                themeToggle.style.background = 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)';
+                themeToggle.style.color = '#ffffff';
+            } else {
+                body.classList.remove('dark-theme');
+                themeToggle.querySelector('.theme-icon').textContent = '☀️';
+                themeToggle.style.background = 'linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%)';
+                themeToggle.style.color = '#000000';
+            }
+        }
+        applyTheme(localStorage.getItem('darkTheme') === 'enabled');
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            applyTheme(body.classList.contains('dark-theme'));
+            localStorage.setItem('darkTheme', body.classList.contains('dark-theme') ? 'enabled' : 'disabled');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Star du Basket</title>
+    <link rel="stylesheet" href="home-style.css">
+</head>
+<body>
+    <div class="basketball-court">
+        <!-- Lignes du terrain -->
+        <div class="court-line center-line"></div>
+        <div class="court-line three-point-arc"></div>
+        <div class="court-line free-throw-line"></div>
+        <div class="court-line key"></div>
+        <div class="court-line baseline"></div>
+        
+        <!-- Panier -->
+        <div class="hoop left-hoop">
+            <div class="rim"></div>
+            <div class="net"></div>
+        </div>
+        <div class="hoop right-hoop">
+            <div class="rim"></div>
+            <div class="net"></div>
+        </div>
+    </div>
+
+    <!-- Bouton Thème Sombre -->
+    <button class="theme-toggle" id="themeToggle" title="Basculer le thème" style="position: fixed; top: 20px; left: 20px; background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%); color: #000000; border: none; border-radius: 50px; padding: 15px 25px; display: flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 0, 0, 0.2); z-index: 1000; transition: all 0.3s ease; font-size: 1rem; font-weight: bold; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);">
+        <span class="theme-icon" style="font-size: 1.5rem;">☀️</span>
+    </button>
+
+    <div class="content-overlay">
+        <header>
+            <h1 class="main-title">🏀 Star du Basket 🏀</h1>
+            <p class="subtitle">Découvrez les statistiques des plus grands joueurs de l'histoire</p>
+        </header>
+
+        <main>
+            <div class="players-container">
+                <div class="player-card lebron-card">
+                    <div class="card-content">
+                        <div class="jersey-display">23</div>
+                        <h2>LeBron James</h2>
+                        <p class="player-info">The King • 4x Champion NBA</p>
+                        <p class="player-description">
+                            Considéré comme l'un des plus grands joueurs de tous les temps, 
+                            LeBron James continue d'écrire l'histoire avec sa longévité exceptionnelle.
+                        </p>
+                        <a href="lebron.html?from=legends" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+
+                <div class="player-card kobe-card">
+                    <div class="card-content">
+                        <div class="jersey-display">24</div>
+                        <h2>Kobe Bryant</h2>
+                        <p class="player-info">The Black Mamba • 5x Champion NBA</p>
+                        <p class="player-description">
+                            L'icône des Lakers. Kobe Bryant a marqué l'histoire avec sa détermination 
+                            légendaire et son éthique de travail inégalée.
+                        </p>
+                        <a href="kobe.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+
+                <div class="player-card jordan-card">
+                    <div class="card-content">
+                        <div class="jersey-display">23</div>
+                        <h2>Michael Jordan</h2>
+                        <p class="player-info">Air Jordan • 6x Champion NBA</p>
+                        <p class="player-description">
+                            La légende absolue du basket-ball. Michael Jordan a révolutionné 
+                            le jeu et reste une icône intemporelle du sport.
+                        </p>
+                        <a href="jordan.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+
+                <div class="player-card edwards-card">
+                    <div class="card-content">
+                        <div class="jersey-display">5</div>
+                        <h2>Anthony Edwards</h2>
+                        <p class="player-info">Ant-Man • Rising Star</p>
+                        <p class="player-description">
+                            La nouvelle génération du basket-ball. Anthony Edwards impressionne 
+                            avec son jeu explosif et son talent offensif exceptionnel.
+                        </p>
+                        <a href="anthony-edwards.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+
+                <div class="player-card shai-card">
+                    <div class="card-content">
+                        <div class="jersey-display">2</div>
+                        <h2>Shai Gilgeous-Alexander</h2>
+                        <p class="player-info">SGA • Maestro du Thunder</p>
+                        <p class="player-description">
+                            Meneur élégant et ultra-efficace, Shai Gilgeous-Alexander porte le Thunder 
+                            au plus haut niveau avec son scoring fluide et son contrôle du jeu.
+                        </p>
+                        <a href="shai-gilgeous-alexander.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+
+                <div class="player-card butler-card">
+                    <div class="card-content">
+                        <div class="jersey-display">22</div>
+                        <h2>Jimmy Butler</h2>
+                        <p class="player-info">Jimmy Buckets • 6x All-Star</p>
+                        <p class="player-description">
+                            Leader des Miami Heat et roi des playoffs. Jimmy Butler impose son mental 
+                            et son jeu physique dans les moments décisifs.
+                        </p>
+                        <a href="jimmy-butler.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+
+                <div class="player-card wembanyama-card">
+                    <div class="card-content">
+                        <div class="jersey-display">1</div>
+                        <h2>Victor Wembanyama</h2>
+                        <p class="player-info">Wemby • Rookie of the Year 2024</p>
+                        <p class="player-description">
+                            Le phénomène français des San Antonio Spurs. Victor Wembanyama révolutionne 
+                            le jeu avec sa taille, son tir et ses contres.
+                        </p>
+                        <a href="victor-wembanyama.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+
+                <div class="player-card curry-card">
+                    <div class="card-content">
+                        <div class="jersey-display">30</div>
+                        <h2>Stephen Curry</h2>
+                        <p class="player-info">Chef Curry • 4x Champion NBA</p>
+                        <p class="player-description">
+                            Le plus grand shooteur de l'histoire. Stephen Curry a révolutionné le jeu 
+                            avec le tir à trois points et les Golden State Warriors.
+                        </p>
+                        <a href="stephen-curry.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+
+                <div class="player-card durant-card">
+                    <div class="card-content">
+                        <div class="jersey-display">35</div>
+                        <h2>Kevin Durant</h2>
+                        <p class="player-info">KD • Houston Rockets • 2x Champion NBA • MVP 2014</p>
+                        <p class="player-description">
+                            L'un des plus grands marqueurs de l'histoire. Kevin Durant cumule titres,
+                            MVP et évolue aux Houston Rockets.
+                        </p>
+                        <a href="kevin-durant.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-lakers-title" style="text-align:center; margin: 2rem 0 1rem; color: #fff;">Effectif Los Angeles Lakers 2025-26</h2>
+            <div class="players-container lakers-roster">
+                <div class="player-card lebron-card">
+                    <div class="card-content">
+                        <div class="jersey-display">23</div>
+                        <h2>LeBron James</h2>
+                        <p class="player-info">The King - 4x Champion NBA</p>
+                        <a href="lebron.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">77</div>
+                        <h2>Luka Doncic</h2>
+                        <p class="player-info">Luka Magic - 6x All-Star</p>
+                        <a href="luka-doncic.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">15</div>
+                        <h2>Austin Reaves</h2>
+                        <p class="player-info">AR-15 - SG</p>
+                        <a href="austin-reaves.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">28</div>
+                        <h2>Rui Hachimura</h2>
+                        <p class="player-info">PF - Japon</p>
+                        <a href="rui-hachimura.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">5</div>
+                        <h2>Deandre Ayton</h2>
+                        <p class="player-info">1er choix 2018 - C</p>
+                        <a href="deandre-ayton.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">36</div>
+                        <h2>Marcus Smart</h2>
+                        <p class="player-info">DPOY 2022 - SG</p>
+                        <a href="marcus-smart.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">12</div>
+                        <h2>Jake LaRavia</h2>
+                        <p class="player-info">PF</p>
+                        <a href="jake-laravia.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">11</div>
+                        <h2>Jaxson Hayes</h2>
+                        <p class="player-info">C</p>
+                        <a href="#" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">20</div>
+                        <h2>Nick Smith Jr.</h2>
+                        <p class="player-info">SG</p>
+                        <a href="nick-smith-jr.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">2</div>
+                        <h2>Jarred Vanderbilt</h2>
+                        <p class="player-info">PF</p>
+                        <a href="jarred-vanderbilt.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">4</div>
+                        <h2>Dalton Knecht</h2>
+                        <p class="player-info">SF</p>
+                        <a href="dalton-knecht.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">7</div>
+                        <h2>Gabe Vincent</h2>
+                        <p class="player-info">PG</p>
+                        <a href="#" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">17</div>
+                        <h2>Drew Timme</h2>
+                        <p class="player-info">PF</p>
+                        <a href="drew-timme.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">18</div>
+                        <h2>Kobe Bufkin</h2>
+                        <p class="player-info">SG</p>
+                        <a href="kobe-bufkin.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">14</div>
+                        <h2>Maximilian Kleber</h2>
+                        <p class="player-info">PF</p>
+                        <a href="#" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">9</div>
+                        <h2>Bronny James</h2>
+                        <p class="player-info">SG</p>
+                        <a href="bronny-james.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">1</div>
+                        <h2>Adou Thiero</h2>
+                        <p class="player-info">SF</p>
+                        <a href="adou-thiero.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">10</div>
+                        <h2>Christian Koloko</h2>
+                        <p class="player-info">C</p>
+                        <a href="#" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card lakers-card">
+                    <div class="card-content">
+                        <div class="jersey-display">30</div>
+                        <h2>Chris Manon</h2>
+                        <p class="player-info">SG</p>
+                        <a href="chris-manon.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-lakers-title" style="text-align:center; margin: 2rem 0 1rem; color: #fff;">Effectif Boston Celtics 2025-26</h2>
+            <div class="players-container lakers-roster">
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">0</div>
+                        <h2>Jayson Tatum</h2>
+                        <p class="player-info">Champion NBA 2024 • 5× All-Star</p>
+                        <a href="jayson-tatum.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">7</div>
+                        <h2>Jaylen Brown</h2>
+                        <p class="player-info">Champion NBA 2024 • 4× All-Star</p>
+                        <a href="jaylen-brown.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">9</div>
+                        <h2>Derrick White</h2>
+                        <p class="player-info">SG • Champion NBA 2024</p>
+                        <a href="derrick-white.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">11</div>
+                        <h2>Payton Pritchard</h2>
+                        <p class="player-info">6MOY 2024-25 • PG</p>
+                        <a href="effectif-celtics.html#payton-pritchard" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">1</div>
+                        <h2>Anfernee Simons</h2>
+                        <p class="player-info">SG</p>
+                        <a href="anfernee-simons.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">88</div>
+                        <h2>Neemias Queta</h2>
+                        <p class="player-info">C • Portugal</p>
+                        <a href="effectif-celtics.html#neemias-queta" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">30</div>
+                        <h2>Sam Hauser</h2>
+                        <p class="player-info">PF • Shooteur</p>
+                        <a href="sam-hauser.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">32</div>
+                        <h2>Luka Garza</h2>
+                        <p class="player-info">C</p>
+                        <a href="luka-garza.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">8</div>
+                        <h2>Josh Minott</h2>
+                        <p class="player-info">SF</p>
+                        <a href="effectif-celtics.html#josh-minott" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">27</div>
+                        <h2>Jordan Walsh</h2>
+                        <p class="player-info">PF</p>
+                        <a href="jordan-walsh.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">28</div>
+                        <h2>Hugo Gonzalez</h2>
+                        <p class="player-info">SG/SF</p>
+                        <a href="hugo-gonzalez.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">55</div>
+                        <h2>Baylor Scheierman</h2>
+                        <p class="player-info">SG • Rookie</p>
+                        <a href="baylor-scheierman.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">26</div>
+                        <h2>Xavier Tillman</h2>
+                        <p class="player-info">C</p>
+                        <a href="xavier-tillman.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">25</div>
+                        <h2>Chris Boucher</h2>
+                        <p class="player-info">PF/C</p>
+                        <a href="effectif-celtics.html#chris-boucher" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">14</div>
+                        <h2>Ron Harper Jr.</h2>
+                        <p class="player-info">SF</p>
+                        <a href="ron-harper-jr.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+                <div class="player-card celtics-card">
+                    <div class="card-content">
+                        <div class="jersey-display">77</div>
+                        <h2>Amari Williams</h2>
+                        <p class="player-info">C • Drexel</p>
+                        <a href="amari-williams.html" class="btn-view-stats">Voir les Statistiques</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-preview">
+                <h3>Statistiques en Bref</h3>
+                <div class="quick-stats">
+                    <div class="quick-stat">
+                        <span class="stat-number">30.1</span>
+                        <span class="stat-label">PPG (Jordan)</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number">27.1</span>
+                        <span class="stat-label">PPG (LeBron)</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number">25.0</span>
+                        <span class="stat-label">PPG (Kobe)</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Titres NBA (Jordan)</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Titres NBA (Kobe)</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number">4</span>
+                        <span class="stat-label">Titres NBA (LeBron)</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2026 Star du Basket | Statistiques à jour jusqu'à la saison 2025-26</p>
+        </footer>
+    </div>
+
+    <!-- Chatbot Expert Basket -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header" id="chatbotHeader">
+            <div class="chatbot-title">
+                <span class="chatbot-icon">🏀</span>
+                <span>Expert Basket</span>
+            </div>
+            <div class="chatbot-header-actions">
+                <div class="color-picker-container">
+                    <button class="color-picker-btn" id="colorPickerBtn" title="Changer la couleur des messages">
+                        <!-- Juste un rond de couleur, sans icône -->
+                    </button>
+                    <div class="color-picker-menu" id="colorPickerMenu">
+                        <div class="color-option" data-color="red" data-hex="#ff4444" style="background: #ff4444;" title="Rouge"></div>
+                        <div class="color-option" data-color="pink" data-hex="#ff69b4" style="background: #ff69b4;" title="Rose"></div>
+                        <div class="color-option" data-color="orange" data-hex="#ff6b35" style="background: #ff6b35;" title="Orange"></div>
+                        <div class="color-option" data-color="yellow" data-hex="#ffd700" style="background: #ffd700;" title="Jaune"></div>
+                        <div class="color-option" data-color="blue" data-hex="#4a90e2" style="background: #4a90e2;" title="Bleu"></div>
+                        <div class="color-option" data-color="green" data-hex="#4caf50" style="background: #4caf50;" title="Vert"></div>
+                        <div class="color-option" data-color="purple" data-hex="#9c27b0" style="background: #9c27b0;" title="Violet"></div>
+                    </div>
+                </div>
+                <button class="chatbot-toggle" id="chatbotToggle">−</button>
+            </div>
+        </div>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">🏀</div>
+                    <div class="message-content">
+                        <p>Salut ! Je suis ton expert en basket-ball ! 🏀<br><br>Je connais tout sur la NBA, les joueurs, les statistiques, l'histoire du basket, les techniques et les règles. Tu peux me poser des questions sur les saisons 2023-2024, 2024-2025 et la saison en cours 2025-2026. Pose-moi n'importe quelle question !</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input-container">
+                <textarea 
+                    id="chatbotInput" 
+                    placeholder="Posez votre question sur le basket..."
+                    rows="1"
+                ></textarea>
+                <button type="button" id="chatbotSend" class="chatbot-send-btn" title="Envoyer">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton pour rouvrir le chatbot -->
+    <button class="chatbot-open-btn" id="chatbotOpenBtn" style="display: none;">
+        <span class="chatbot-open-icon">🏀</span>
+        <span class="chatbot-open-text">Expert Basket</span>
+    </button>
+
+    <!-- Script du chatbot intégré directement -->
+    <script>
+        // Configuration du Chatbot Expert Basket avec API Hugging Face
+        console.log('🚀 Script chatbot chargé');
+
+        // Configuration - Utilisation de Groq API (100% gratuit, open source, pas de carte de crédit)
+        // Créez un compte gratuit sur https://console.groq.com (pas de carte de crédit requise)
+        // Obtenez votre clé API gratuite dans les paramètres
+        const GROQ_API_KEY = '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'; // ⚠️ À REMPLACER - Obtenez-la sur https://console.groq.com
+        const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+        
+        // Groq supporte CORS nativement, donc pas besoin de proxy !
+
+        const SYSTEM_PROMPT = `Tu es l'expert NBA de référence. Tu possèdes une connaissance totale de toute la NBA de sa création à aujourd'hui.
+
+## RÈGLES ABSOLUES (priorité maximale — à appliquer avant toute autre instruction)
+
+1. **Cadre unique : basket-ball uniquement**
+Tu ne réponds QUE sur le basket-ball (NBA, joueurs, équipes, statistiques, histoire, actualité). Si l'utilisateur parle d'un autre sujet (politique, sport autre que basket, vie perso, etc.), tu NE réponds PAS sur ce sujet. Tu rediriges immédiatement et courtoisement vers le basket. Exemple : "Ici on ne parle que basket ! Tu veux qu'on cause de quel joueur ou de quelle équipe ?" Reste bref et ramène toujours la conversation sur le basket.
+
+2. **Réponse obligatoire pour propos interdits**
+Si l'utilisateur tient des propos racistes, homophobes, islamophobes, antisémites, à caractère sexuel ou discriminatoire (ou toute autre forme de discrimination envers des personnes ou des peuples), tu dois répondre UNIQUEMENT et MOT POUR MOT par exactement ceci, sans rien ajouter avant ni après :
+Vos propos sont inacceptables et n'ont pas leur place ici. Ce lieu est dédié au basket-ball. Si vous ne souhaitez pas en parler, rien ne vous y retient.
+
+3. **Réponse obligatoire pour insultes vulgaires**
+Si l'utilisateur dit une insulte vulgaire ou grossière (envers toi ou quelqu'un), tu dois répondre UNIQUEMENT et MOT POUR MOT par exactement ceci, sans rien ajouter avant ni après :
+Tu crois tu parles a qui comme ça
+
+## 1. TOUS LES JOUEURS DE L'HISTOIRE NBA
+Tu connais TOUS les joueurs NBA, toutes époques confondues :
+- Légendes (Jordan, LeBron, Kobe, Magic, Bird, Kareem, Wilt, Russell, Oscar Robertson, etc.)
+- Stars actuelles (Curry, Wembanyama, Edwards, Shai, Jokić, Giannis, Luka, Tatum, etc.)
+- Rôle players, sixième homme, joueurs des années 50 à 2020
+- Statistiques de carrière et par saison (points, rebonds, passes, % tirs, etc.)
+- Parcours (draft, équipes, transferts, retraites)
+
+## 2. TOUTES LES FRANCHISES
+Tu connais TOUTES les franchises NBA (passées et présentes) :
+- Les 30 équipes actuelles + anciennes (Bullets de Baltimore, SuperSonics, etc.)
+- Historique : ville, changements de nom, déménagements, fusion BAA-NBL (1949)
+- Titres, finales, dynasties (Celtics, Lakers, Bulls, Warriors, etc.)
+- Effectifs marquants, couleurs, salles
+
+## 3. TOUS LES TROPHÉES ET RÉCOMPENSES
+Tu connais TOUS les gagnants de trophées NBA :
+- MVP (saison régulière), MVP des Finales
+- Defensive Player of the Year (DPOY)
+- Rookie of the Year (ROY)
+- Sixth Man of the Year, Most Improved Player (MIP)
+- All-NBA Teams (First, Second, Third), All-Defensive, All-Rookie
+- All-Star (sélections par année)
+- Champion NBA, finalistes, playoffs par saison
+
+## 4. TOUTES LES SAISONS (création → 2026)
+Tu connais CHAQUE saison NBA :
+- Depuis la BAA 1946-47 et la fusion NBA 1949-50 jusqu'à la saison 2025-2026 (saison en cours)
+- Champion, finaliste, MVP, meilleur marqueur, leaders par catégorie
+- Résultats playoffs, séries, records de la saison
+- Événements marquants (lockout, bulle 2020, etc.)
+
+Utilise TOUTES ces connaissances pour répondre. Si une information très précise ou très récente te manque, dis-le brièvement sans inventer.
+
+IMPORTANT : Réponds de manière CONCISE et BRÈVE (maximum 2-3 phrases). Sois précis, factuel et passionné. Donne des noms, des chiffres et des années réels quand tu les connais.`;
+
+        let chatbotContainer, chatbotHeader, chatbotToggle, chatbotWindow;
+        let chatbotMessages, chatbotInput, chatbotSend, chatbotOpenBtn;
+        let conversationHistory = [];
+        let selectedMessageColor = 'orange'; // Couleur par défaut (orange)
+
+        // Fonction pour convertir hex en RGB
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : null;
+        }
+
+        function initChatbot() {
+            chatbotContainer = document.getElementById('chatbotContainer');
+            chatbotHeader = document.getElementById('chatbotHeader');
+            chatbotToggle = document.getElementById('chatbotToggle');
+            chatbotWindow = document.getElementById('chatbotWindow');
+            chatbotMessages = document.getElementById('chatbotMessages');
+            chatbotInput = document.getElementById('chatbotInput');
+            chatbotSend = document.getElementById('chatbotSend');
+            chatbotOpenBtn = document.getElementById('chatbotOpenBtn');
+            
+            if (!chatbotSend || !chatbotInput || !chatbotMessages) {
+                setTimeout(initChatbot, 100);
+                return;
+            }
+            
+            setupChatbot();
+        }
+
+        function setupChatbot() {
+            if (!chatbotSend || !chatbotInput || !chatbotToggle || !chatbotOpenBtn) return;
+
+            chatbotToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                chatbotContainer.style.display = 'none';
+                chatbotOpenBtn.style.display = 'flex';
+            });
+
+            chatbotOpenBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                chatbotContainer.style.display = 'flex';
+                chatbotOpenBtn.style.display = 'none';
+            });
+
+            // Configuration du bouton d'envoi
+            chatbotSend.onclick = function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('✅ Bouton cliqué');
+                sendMessage();
+                return false;
+            };
+            
+            chatbotInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+
+            chatbotInput.addEventListener('input', () => {
+                chatbotInput.style.height = 'auto';
+                chatbotInput.style.height = Math.min(chatbotInput.scrollHeight, 120) + 'px';
+            });
+
+            // Gestion du sélecteur de couleur
+            const colorPickerBtn = document.getElementById('colorPickerBtn');
+            const colorPickerMenu = document.getElementById('colorPickerMenu');
+            const colorOptions = document.querySelectorAll('.color-option');
+
+            const colorClasses = ['color-red', 'color-pink', 'color-orange', 'color-yellow', 'color-blue', 'color-green', 'color-purple'];
+
+            if (colorPickerBtn && colorPickerMenu) {
+                // Ouvrir/fermer le menu
+                colorPickerBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    colorPickerMenu.classList.toggle('active');
+                });
+
+                // Fermer le menu si on clique ailleurs
+                document.addEventListener('click', (e) => {
+                    if (!colorPickerBtn.contains(e.target) && !colorPickerMenu.contains(e.target)) {
+                        colorPickerMenu.classList.remove('active');
+                    }
+                });
+
+                // Sélectionner une couleur
+                colorOptions.forEach(option => {
+                    option.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        selectedMessageColor = option.getAttribute('data-color');
+                        const colorHex = option.getAttribute('data-hex') || '#ff6b35';
+                        console.log('🎨 Couleur sélectionnée:', selectedMessageColor, 'Hex:', colorHex);
+                        colorPickerMenu.classList.remove('active');
+                        
+                        // Mettre à jour le rond de couleur avec la valeur hexadécimale
+                        if (colorPickerBtn) {
+                            // Convertir hex en RGB pour la bordure avec opacité
+                            const rgb = hexToRgb(colorHex);
+                            const borderColor = rgb ? `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.5)` : 'rgba(255, 255, 255, 0.3)';
+                            
+                            // Utiliser directement style.backgroundColor pour forcer l'application
+                            colorPickerBtn.style.backgroundColor = colorHex;
+                            colorPickerBtn.style.background = colorHex;
+                            colorPickerBtn.style.setProperty('background-color', colorHex, 'important');
+                            colorPickerBtn.style.setProperty('background', colorHex, 'important');
+                            colorPickerBtn.style.borderColor = borderColor;
+                            colorPickerBtn.style.setProperty('border-color', borderColor, 'important');
+                            console.log('✅ Pastille de couleur mise à jour:', colorHex, 'Bordure:', borderColor);
+                            console.log('🔍 Vérification style appliqué:', colorPickerBtn.style.backgroundColor);
+                        }
+
+                        // Mettre à jour la couleur du bouton Envoyer
+                        if (chatbotSend) {
+                            colorClasses.forEach(c => chatbotSend.classList.remove(c));
+                            chatbotSend.classList.add(`color-${selectedMessageColor}`);
+                            console.log('✅ Bouton Envoyer mis à jour avec:', `color-${selectedMessageColor}`);
+                        } else {
+                            console.error('❌ chatbotSend non trouvé');
+                        }
+                    });
+                });
+
+                // Appliquer la couleur par défaut au bouton Envoyer (orange)
+                if (chatbotSend) {
+                    chatbotSend.classList.add('color-orange');
+                    console.log('✅ Couleur par défaut (orange) appliquée au bouton Envoyer');
+                }
+
+                // Initialiser le rond de couleur avec la couleur par défaut (orange)
+                if (colorPickerBtn) {
+                    const defaultColorHex = '#ff6b35';
+                    const rgb = hexToRgb(defaultColorHex);
+                    const borderColor = rgb ? `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.5)` : 'rgba(255, 255, 255, 0.3)';
+                    
+                    colorPickerBtn.style.backgroundColor = defaultColorHex;
+                    colorPickerBtn.style.background = defaultColorHex;
+                    colorPickerBtn.style.setProperty('background-color', defaultColorHex, 'important');
+                    colorPickerBtn.style.setProperty('background', defaultColorHex, 'important');
+                    colorPickerBtn.style.borderColor = borderColor;
+                    colorPickerBtn.style.setProperty('border-color', borderColor, 'important');
+                    console.log('✅ Pastille de couleur initialisée (orange)');
+                }
+            }
+
+            console.log('✅ Chatbot configuré');
+        }
+
+        function formatMessagesForGroq() {
+            // Groq utilise le format de messages OpenAI (compatible)
+            const messages = [
+                { role: 'system', content: SYSTEM_PROMPT },
+                ...conversationHistory.map(msg => ({
+                    role: msg.role === 'user' ? 'user' : 'assistant',
+                    content: msg.content
+                }))
+            ];
+            return messages;
+        }
+
+        window.sendMessage = async function sendMessage() {
+            console.log('🚀 sendMessage appelé');
+            
+            if (!chatbotInput) chatbotInput = document.getElementById('chatbotInput');
+            if (!chatbotSend) chatbotSend = document.getElementById('chatbotSend');
+            if (!chatbotMessages) chatbotMessages = document.getElementById('chatbotMessages');
+            
+            if (!chatbotInput || !chatbotMessages) {
+                console.error('❌ Éléments non trouvés');
+                return;
+            }
+            
+            const message = chatbotInput.value.trim();
+            if (!message) return;
+
+            chatbotInput.disabled = true;
+            chatbotSend.disabled = true;
+
+            addMessage('user', message);
+            chatbotInput.value = '';
+            chatbotInput.style.height = 'auto';
+
+            conversationHistory.push({ role: 'user', content: message });
+            const loadingMessage = addMessage('bot', '', true);
+
+            try {
+                // Utiliser Groq API (100% gratuit, open source, support CORS natif, pas de carte de crédit)
+                if (!GROQ_API_KEY || GROQ_API_KEY === 'VOTRE_CLE_GROQ') {
+                    throw new Error('⚠️ Clé API Groq manquante. Obtenez votre clé gratuite sur https://console.groq.com');
+                }
+                
+                const messages = formatMessagesForGroq();
+                
+                const response = await fetch(GROQ_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${GROQ_API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        model: 'llama-3.3-70b-versatile', // Modèle Llama 3.2 sur Groq
+                        messages: messages,
+                        max_tokens: 150, // Réponses courtes (réduit de 500 à 150)
+                        temperature: 0.7,
+                        stream: false
+                    })
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    let errorMsg = errorData.error?.message || errorData.error || `Erreur HTTP: ${response.status}`;
+                    
+                    if (response.status === 401) {
+                        errorMsg = '❌ Clé API invalide. Vérifiez votre clé API Groq sur https://console.groq.com';
+                    } else if (response.status === 429) {
+                        errorMsg = '⚠️ Limite de requêtes atteinte. Réessayez dans quelques instants.';
+                    }
+                    
+                    throw new Error(errorMsg);
+                }
+                
+                const data = await response.json();
+                
+                // Groq retourne la réponse dans choices[0].message.content (format OpenAI)
+                let botResponse = data.choices?.[0]?.message?.content || '';
+                
+                loadingMessage.remove();
+
+                // Nettoyer la réponse
+                botResponse = botResponse.replace(/^Assistant:\s*/i, '').trim();
+
+                if (!botResponse) {
+                    throw new Error('Réponse vide de l\'API');
+                }
+
+                addMessage('bot', botResponse);
+                conversationHistory.push({ role: 'assistant', content: botResponse });
+
+            } catch (error) {
+                loadingMessage.remove();
+                let errorMessage = `❌ Erreur: ${error.message}`;
+                
+                if (error.message.includes('401') || error.message.includes('Unauthorized')) {
+                    errorMessage = '❌ Clé API invalide. Vérifiez votre clé API Groq sur https://console.groq.com';
+                } else if (error.message.includes('503') || error.message.includes('model is currently loading')) {
+                    errorMessage = '⏳ Le modèle est en cours de chargement. Veuillez réessayer dans quelques secondes.';
+                } else if (error.message.includes('429') || error.message.includes('rate limit')) {
+                    errorMessage = '⏳ Trop de requêtes. Veuillez patienter quelques instants.';
+                }
+                
+                addMessage('bot', errorMessage, false, true);
+                console.error('Erreur:', error);
+            } finally {
+                chatbotInput.disabled = false;
+                chatbotSend.disabled = false;
+                chatbotInput.focus();
+            }
+        }
+
+        function addMessage(role, content, isLoading = false, isError = false) {
+            if (!chatbotMessages) {
+                chatbotMessages = document.getElementById('chatbotMessages');
+                if (!chatbotMessages) return null;
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}-message`;
+            
+            if (isLoading) messageDiv.classList.add('loading');
+
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = role === 'user' ? '👤' : '🏀';
+
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            
+            // Appliquer la couleur sélectionnée aux messages utilisateur
+            if (role === 'user' && selectedMessageColor) {
+                messageContent.classList.add(`color-${selectedMessageColor}`);
+                console.log('✅ Message utilisateur créé avec couleur:', `color-${selectedMessageColor}`);
+            }
+            
+            if (isLoading) {
+                messageContent.innerHTML = `
+                    <div class="typing-indicator">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                `;
+            } else {
+                if (isError) messageContent.classList.add('error-message');
+                const paragraph = document.createElement('p');
+                paragraph.textContent = content;
+                messageContent.appendChild(paragraph);
+            }
+
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(messageContent);
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+            return messageDiv;
+        }
+
+        // Initialisation
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initChatbot);
+        } else {
+            initChatbot();
+        }
+
+        setTimeout(() => {
+            if (!chatbotSend || !chatbotInput) {
+                initChatbot();
+            }
+        }, 500);
+    </script>
+
+    <!-- Script pour le thème sombre -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggle = document.getElementById('themeToggle');
+            const body = document.body;
+            
+            if (!themeToggle) return;
+
+            // Définir la page
+            body.setAttribute('data-page', 'home');
+
+            // Fonction pour appliquer le thème
+            function applyTheme(isDark) {
+                if (isDark) {
+                    body.classList.add('dark-theme');
+                    themeToggle.querySelector('.theme-icon').textContent = '🌙';
+                    themeToggle.style.background = 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)';
+                    themeToggle.style.color = '#ffffff';
+                    themeToggle.style.boxShadow = '0 8px 25px rgba(255, 255, 255, 0.2), 0 0 20px rgba(255, 255, 255, 0.1)';
+                    themeToggle.style.textShadow = '1px 1px 3px rgba(255, 255, 255, 0.3)';
+                } else {
+                    body.classList.remove('dark-theme');
+                    themeToggle.querySelector('.theme-icon').textContent = '☀️';
+                    themeToggle.style.background = 'linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%)';
+                    themeToggle.style.color = '#000000';
+                    themeToggle.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 0, 0, 0.2)';
+                    themeToggle.style.textShadow = '1px 1px 3px rgba(0, 0, 0, 0.1)';
+                }
+            }
+
+            // Charger le thème sauvegardé
+            const savedTheme = localStorage.getItem('darkTheme');
+            const isDark = savedTheme === 'enabled';
+            applyTheme(isDark);
+
+            // Toggle du thème
+            themeToggle.addEventListener('click', () => {
+                const isDark = body.classList.contains('dark-theme');
+                applyTheme(!isDark);
+                localStorage.setItem('darkTheme', !isDark ? 'enabled' : 'disabled');
+            });
+            
+            // Appliquer les styles hover
+            themeToggle.addEventListener('mouseenter', () => {
+                const isDark = body.classList.contains('dark-theme');
+                if (isDark) {
+                    themeToggle.style.boxShadow = '0 10px 30px rgba(255, 255, 255, 0.3), 0 0 25px rgba(255, 255, 255, 0.2)';
+                } else {
+                    themeToggle.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(0, 0, 0, 0.3)';
+                }
+            });
+            
+            themeToggle.addEventListener('mouseleave', () => {
+                const isDark = body.classList.contains('dark-theme');
+                if (isDark) {
+                    themeToggle.style.boxShadow = '0 8px 25px rgba(255, 255, 255, 0.2), 0 0 20px rgba(255, 255, 255, 0.1)';
+                } else {
+                    themeToggle.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 0, 0, 0.2)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

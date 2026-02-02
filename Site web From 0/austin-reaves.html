@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Austin Reaves - Lakers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" title="Basculer le theme" style="position: fixed; top: 20px; left: 20px; background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%); color: #000000; border: none; border-radius: 50px; padding: 15px 25px; display: flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); z-index: 1000; font-size: 1rem; font-weight: bold;"><span class="theme-icon" style="font-size: 1.5rem;">?</span></button>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="home-link">Retour accueil</a>
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                <a href="luka-doncic.html" style="color: #fff; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255,255,255,0.2); border-radius: 25px;">Precedent Doncic</a>
+                <a href="rui-hachimura.html" style="color: #fff; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255,255,255,0.2); border-radius: 25px;">Suivant Hachimura</a>
+            </div>
+            <h1>Austin Reaves</h1>
+            <p class="subtitle">Los Angeles Lakers #15</p>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <div class="intro-section">
+                <div class="player-card">
+                    <div class="player-logo-icon logo-reaves"></div>
+                    <div class="jersey-number">15</div>
+                    <h2>Austin Reaves</h2>
+                    <p class="position">Shooting Guard</p>
+                    <p class="career">Carriere NBA: 2021 - Present Lakers 2025-26</p>
+                </div>
+            </div>
+            <section class="bio-section">
+                <h2 class="section-title">Biographie</h2>
+                <div class="bio-content">
+                    <p>Austin Reaves, ne le 29 mai 1998 Arkansas. Non drafte 2021 Oklahoma, signe Lakers. Titulaire et finisseur clutch AR-15. 2025-26 environ 26,6 PPG 5,2 RPG 6,3 APG.</p>
+                </div>
+            </section>
+            <section class="stats-section">
+                <h2 class="section-title">Statistiques</h2>
+                <div class="stats-table-container">
+                    <table class="stats-table">
+                        <thead><tr><th>Saison</th><th>Équipe</th><th>Matchs</th><th>Minutes</th><th>Points</th><th>Passes</th><th>Rebonds</th><th>Interceptions</th><th>Contres</th><th>% tir</th><th>% trois points</th><th>% lancer francs</th></tr></thead>
+                        <tbody><tr><td>2021-22</td><td>LAL</td><td>61</td><td>23.2</td><td>7.3</td><td>1.8</td><td>3.2</td><td>0.5</td><td>0.3</td><td>45.9%</td><td>31.7%</td><td>83.7%</td></tr><tr><td>2022-23</td><td>LAL</td><td>64</td><td>28.8</td><td>13.0</td><td>3.4</td><td>3.0</td><td>0.5</td><td>0.3</td><td>52.9%</td><td>39.8%</td><td>86.4%</td></tr><tr><td>2023-24</td><td>LAL</td><td>82</td><td>32.4</td><td>15.9</td><td>5.5</td><td>4.3</td><td>0.8</td><td>0.3</td><td>48.6%</td><td>36.7%</td><td>85.2%</td></tr><tr><td>2024-25</td><td>LAL</td><td>78</td><td>34.2</td><td>18.2</td><td>5.8</td><td>4.5</td><td>1.1</td><td>0.3</td><td>49.2%</td><td>37.0%</td><td>86.0%</td></tr><tr><td>2025-26</td><td>LAL</td><td>—</td><td>36.0</td><td>26.6</td><td>6.3</td><td>5.2</td><td>1.0</td><td>0.2</td><td>50.7%</td><td>36.5%</td><td>87.3%</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="highlights-section">
+                <h2 class="section-title">Palmares</h2>
+                <div class="highlights-grid">
+                    <div class="highlight-card"><h3>Lakers</h3><p>Titulaire depuis 2021</p></div>
+                    <div class="highlight-card"><h3>Clutch</h3><p>Finisseur fiable</p></div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer><p>2026 Star du Basket Lakers 2025-26</p></footer>
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        body.setAttribute('data-page', 'lakers');
+        function applyTheme(isDark) {
+            if (isDark) { body.classList.add('dark-theme'); themeToggle.querySelector('.theme-icon').textContent = isDark ? '🌙' : '☀️'; themeToggle.style.background = 'linear-gradient(135deg, #000 0%, #1a1a1a 100%)'; themeToggle.style.color = '#fff'; }
+            else { body.classList.remove('dark-theme'); themeToggle.querySelector('.theme-icon').textContent = isDark ? '🌙' : '☀️'; themeToggle.style.background = 'linear-gradient(135deg, #fff 0%, #f5f5f5 100%)'; themeToggle.style.color = '#000'; }
+        }
+        applyTheme(localStorage.getItem('darkTheme') === 'enabled');
+        themeToggle.addEventListener('click', function() { body.classList.toggle('dark-theme'); applyTheme(body.classList.contains('dark-theme')); localStorage.setItem('darkTheme', body.classList.contains('dark-theme') ? 'enabled' : 'disabled'); });
+    </script>
+</body>
+</html>
